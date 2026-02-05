@@ -40,7 +40,7 @@ const About = () => {
   ];
 
   return (
-    <section className="section sec2 about" id="about">
+    <section className="section sec2 about active" id="about">
       <div className="main-title">
         <h2>About <span>me</span></h2>
       </div>
