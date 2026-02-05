@@ -1,11 +1,12 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "homepage": "https://chris88herr.github.io/portfolio",
+  "homepage": "https://chris88herr.github.io",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.13.0"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -31,7 +32,7 @@
     ]
   },
   "devDependencies": {
-    "react-scripts": "5.0.1",
-    "gh-pages": "^4.0.0"
+    "gh-pages": "^4.0.0",
+    "react-scripts": "5.0.1"
   }
 }
