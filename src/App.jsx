@@ -35,7 +35,7 @@ function AppContent() {
 function App() {
   // Use /portfolio basename only in production (GitHub Pages)
   // Use / basename in development (localhost)
-  const basename = process.env.NODE_ENV === 'production' ? '/portfolio' : '/';
+  const basename = import.meta.env.PROD ? '/portfolio' : '/';
   
   return (
     <BrowserRouter basename={basename}>
