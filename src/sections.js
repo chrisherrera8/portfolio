@@ -1,8 +1,8 @@
 export const SECTIONS = [
-  { id: 'home', icon: 'fas fa-home' },
-  { id: 'about', icon: 'fas fa-user' },
-  { id: 'portfolio', icon: 'fas fa-briefcase' },
-  { id: 'contact', icon: 'fas fa-envelope-open' },
+  { id: 'home', label: 'Home', icon: 'fas fa-home' },
+  { id: 'about', label: 'About', icon: 'fas fa-user' },
+  { id: 'portfolio', label: 'Portfolio', icon: 'fas fa-briefcase' },
+  { id: 'contact', label: 'Contact', icon: 'fas fa-envelope-open' },
 ];
 
 export const SECTION_IDS = SECTIONS.map((s) => s.id);
