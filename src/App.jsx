@@ -5,18 +5,11 @@ import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Controls from './components/Controls';
 import useActiveSection from './hooks/useActiveSection';
+import { SECTIONS } from './sections';
 import './styles/tailwind.css';
 
-export const SECTIONS = [
-  { id: 'home', icon: 'fas fa-home' },
-  { id: 'about', icon: 'fas fa-user' },
-  { id: 'portfolio', icon: 'fas fa-briefcase' },
-  { id: 'contact', icon: 'fas fa-envelope-open' },
-];
-
 function App() {
-  const sectionIds = SECTIONS.map((s) => s.id);
-  const [activeSection] = useActiveSection(sectionIds);
+  const [activeSection] = useActiveSection();
 
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
