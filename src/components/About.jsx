@@ -36,9 +36,7 @@ const About = () => {
             I've been working on software projects since 2017 when I started taking classes in college. I graduated in 2020 and currently
             I work for an insurance company where I use Django as my web framework to maintain an internal tool app for my team.
           </p>
-          <br />
           <p>Welcome to my page!</p>
-          <br />
           <div className="btn-container">
             <a href={resume} download className="main-btn">
               <span className="btn-text">Download Resume</span>
@@ -54,10 +52,14 @@ const About = () => {
         </div>
       </div>
       <div className="about-stats">
-        <h4 className="stat-title">Languages</h4>
-        <SkillList items={languages} />
-        <h4 className="stat-title">Frameworks</h4>
-        <SkillList items={frameworks} />
+        <div className="stat-group">
+          <h4 className="stat-title">Languages</h4>
+          <SkillList items={languages} />
+        </div>
+        <div className="stat-group">
+          <h4 className="stat-title">Frameworks</h4>
+          <SkillList items={frameworks} />
+        </div>
       </div>
     </section>
   );
