@@ -1,4 +1,5 @@
 import React from 'react';
+import TypedTitle from './TypedTitle';
 import spotilyApp from './img/spotilyrics-app-img.png';
 import spotilyBackend from './img/spotilyrics-backend.png';
 import laVilla from './img/la-villa-img.jpg';
@@ -46,7 +47,7 @@ const Portfolio = () => {
   return (
     <section className="section sec3 portfolio" id="portfolio">
       <div className="main-title">
-        <h2>My <span>Portfolio</span></h2>
+        <TypedTitle parts={[{ text: 'Personal ' }, { text: 'Projects', highlight: true }]} />
       </div>
       <p className="portfolio-text">Here is some of the projects I've worked on in the past.</p>
       <div className="portfolios">

@@ -1,4 +1,5 @@
 import React from 'react';
+import TypedTitle from './TypedTitle';
 import resume from './static_files/Resume.pdf';
 import meImage from './img/me.png';
 
@@ -12,9 +13,15 @@ const Header = () => {
           </div>
         </div>
         <div className="right-header">
-          <h1 className="name">
-            Hi, I'm <span>Christian Herrera.</span> A Software developer
-          </h1>
+          <TypedTitle
+            as="h1"
+            className="name"
+            parts={[
+              { text: "Hi, I'm " },
+              { text: 'Christian Herrera.', highlight: true },
+              { text: ' A Software developer' },
+            ]}
+          />
           <p>
             I'm passionate about tech and all of its different areas where it's making an impact
             for anyone, this is some of the work I've been part of in the past few years, I hope to add more
