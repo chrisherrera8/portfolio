@@ -306,7 +306,7 @@ section {
 }
 
 .about-item {
-    border: 1px solid var(--color-grey5);
+    border: 1px solid var(--color-grey4);
     border-radius: 5px;
     transition: all 0.2s ease-in-out;
     box-shadow: 1px 2px 15px rgba(0,0,0,1);
@@ -348,7 +348,7 @@ section {
     top: 15px;
     width: 2rem;
     height: 2px;
-    background-color: var(--color-grey5);
+    background-color: var(--color-grey4);
 }
 
 /* About stats */
