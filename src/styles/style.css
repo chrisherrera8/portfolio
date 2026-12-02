@@ -46,35 +46,12 @@ header {
 section {
     min-height: 100vh;
     width: 100%;
-    position: absolute;
-    left: 0;
-    top: 0;
     padding: 3rem 18rem;
 }
 
 .section {
-    transform: translateY(-100%) scale(0);
-    transition: var(--main-transition);
-    background-color: var(--color-primary);
-}
-
-.sec1, .sec2, .sec3, .sec4, .sec5 {
-    display: none;
-    transform: translateY(0) scale(1);
-}
-
-.active {
     display: block;
-    animation: scaleAnim 1s ease-in-out;
-}
-
-@keyframes scaleAnim {
-    0% {
-        transform: translateY(-100%) scaleY(0);
-    }
-    100% {
-        transform: translateY(0) scaleY(1);
-    }
+    background-color: var(--color-primary);
 }
 
 /* Controls */

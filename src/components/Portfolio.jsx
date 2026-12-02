@@ -44,7 +44,7 @@ const Portfolio = () => {
   ];
 
   return (
-    <section className="section sec3 portfolio active" id="portfolio">
+    <section className="section sec3 portfolio" id="portfolio">
       <div className="main-title">
         <h2>My <span>Portfolio</span></h2>
       </div>

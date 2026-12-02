@@ -4,7 +4,7 @@ import meImage from './img/me.png';
 
 const Header = () => {
   return (
-    <header className="section sec1 header active" id="home">
+    <header className="section sec1 header" id="home">
       <div className="header-content">
         <div className="left-header">
           <div className="h-shape"></div>
