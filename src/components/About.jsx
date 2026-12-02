@@ -10,35 +10,18 @@ const AboutItem = ({ largeText, smallText }) => (
   </div>
 );
 
-const ProgressBar = ({ title, percentage, className }) => (
-  <div className="progress-bar">
-    <p className="prog-title">{title}</p>
-    <div className="progress-con">
-      <p className="prog-text">{percentage}%</p>
-      <div className="progress">
-        <span className={className}></span>
-      </div>
-    </div>
-  </div>
+const SkillList = ({ items }) => (
+  <ul className="skill-list">
+    {items.map((item) => (
+      <li key={item} className="skill-item">{item}</li>
+    ))}
+  </ul>
 );
 
 const About = () => {
-  const languages = [
-    { title: 'Java', percentage: 90, className: 'java' },
-    { title: 'Python', percentage: 90, className: 'python' },
-    { title: 'JavaScript', percentage: 75, className: 'js' },
-    { title: 'html5', percentage: 80, className: 'html' },
-    { title: 'CSS', percentage: 75, className: 'css' },
-    { title: 'sql', percentage: 85, className: 'sql' },
-    { title: 'C++', percentage: 50, className: 'cpp' },
-  ];
+  const languages = ['Java', 'Python', 'JavaScript', 'HTML5', 'CSS', 'SQL', 'C++'];
 
-  const frameworks = [
-    { title: 'Django', percentage: 90, className: 'django' },
-    { title: 'React', percentage: 80, className: 'react' },
-    { title: 'Spring', percentage: 60, className: 'spring' },
-    { title: 'Android Development', percentage: 50, className: 'android' },
-  ];
+  const frameworks = ['Django', 'React', 'Spring', 'Android Development'];
 
   return (
     <section className="section sec2 about active" id="about">
@@ -72,17 +55,9 @@ const About = () => {
       </div>
       <div className="about-stats">
         <h4 className="stat-title">Languages</h4>
-        <div className="progress-bars">
-          {languages.map((lang) => (
-            <ProgressBar key={lang.title} {...lang} />
-          ))}
-        </div>
+        <SkillList items={languages} />
         <h4 className="stat-title">Frameworks</h4>
-        <div className="progress-bars">
-          {frameworks.map((framework) => (
-            <ProgressBar key={framework.title} {...framework} />
-          ))}
-        </div>
+        <SkillList items={frameworks} />
       </div>
     </section>
   );
