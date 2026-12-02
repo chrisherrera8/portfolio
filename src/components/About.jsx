@@ -1,5 +1,4 @@
 import React from 'react';
-import resume from './static_files/Resume.pdf';
 
 const AboutItem = ({ largeText, smallText }) => (
   <div className="about-item">
@@ -37,12 +36,6 @@ const About = () => {
             I work for an insurance company where I use Django as my web framework to maintain an internal tool app for my team.
           </p>
           <p>Welcome to my page!</p>
-          <div className="btn-container">
-            <a href={resume} download className="main-btn">
-              <span className="btn-text">Download Resume</span>
-              <span className="btn-icon"><i className="fas fa-download"></i></span>
-            </a>
-          </div>
         </div>
         <div className="right-about">
           <AboutItem largeText="4 years" smallText="Working Experience" />

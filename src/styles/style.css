@@ -6,8 +6,8 @@
 }
 
 :root {
-    --color-primary: #b0abab;
-    --color-secondary: #14532d;
+    --color-primary: #2a2e35;
+    --color-secondary: #f59e0b;
     --color-white: #FFFFFF;
     --color-black: #000;
     --color-grey0: #f8f8f8;
@@ -110,7 +110,7 @@ section {
 }
 
 .controls .active-btn i {
-    color: var(--color-white) !important;
+    color: var(--color-grey6) !important;
 }
 
 .control {
@@ -202,14 +202,22 @@ section {
     align-self: flex-start;
     align-items: center;
     overflow: hidden;
+    isolation: isolate;
 }
 
 .btn-text {
     padding: 0 2rem;
+    transition: color .4s ease;
+}
+
+.main-btn:hover .btn-text,
+.main-btn:focus-visible .btn-text {
+    color: var(--color-grey6);
 }
 
 .btn-icon {
     background-color: var(--color-secondary);
+    color: var(--color-grey6);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -217,21 +225,24 @@ section {
     padding: 1rem;
 }
 
+/* Hover: secondary color fills the button from right to left, then clears from left to right */
 .main-btn::before {
     content: '';
     position: absolute;
     top: 0;
-    right: 0;
-    transform: translateX(50%);
-    transition: var(--main-transition);
-    z-index: -1;
-}
-
-.main-btn:hover::before {
+    left: 0;
     width: 100%;
     height: 100%;
     background-color: var(--color-secondary);
-    transform: translateX(0);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .4s ease;
+    z-index: -1;
+}
+
+.main-btn:hover::before,
+.main-btn:focus-visible::before {
+    transform: scaleX(1);
 }
 
 /* Main title */
@@ -296,7 +307,7 @@ section {
 }
 
 .about-item {
-    border: 1px solid var(--color-grey5);
+    border: 1px solid var(--color-grey4);
     border-radius: 5px;
     transition: all 0.2s ease-in-out;
     box-shadow: 1px 2px 15px rgba(0,0,0,1);
@@ -338,7 +349,7 @@ section {
     top: 15px;
     width: 2rem;
     height: 2px;
-    background-color: var(--color-grey5);
+    background-color: var(--color-grey4);
 }
 
 /* About stats */
@@ -386,30 +397,62 @@ section {
 
 .portfolio-item {
     position: relative;
+    justify-self: center;
+    align-self: center;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease;
 }
 
 .portfolio-item img {
-    width: 100%;
+    display: block;
+    width: auto;
+    max-width: 100%;
     height: 300px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 15px;
 }
 
+/* Hover effect: lift and glow */
 .hover-item {
-    width: 100%;
-    height: 100%;
-    background-color: var(--color-secondary);
     position: absolute;
-    left: 0;
-    top: 0;
-    border-radius: 15px;
+    top: .9rem;
+    right: .9rem;
     display: flex;
-    justify-content: center;
     align-items: center;
-    flex-direction: column;
     opacity: 0;
-    transform: scale(0);
-    transition: var(--main-transition);
+    transform: translateY(-6px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.portfolio-item .hover-item h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.portfolio-item .icon {
+    width: 38px;
+    height: 38px;
+    margin: 0 0 0 .5rem;
+    background-color: rgba(18, 24, 27, 0.75);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.portfolio-item .icon i {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.portfolio-item:hover,
+.portfolio-item:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 2px var(--color-secondary), 0 14px 32px rgba(0, 0, 0, 0.35);
 }
 
 .hover-item h3 {
@@ -451,9 +494,10 @@ a.icon:hover i {
     color: var(--color-black);
 }
 
-.portfolio-item:hover .hover-item {
+.portfolio-item:hover .hover-item,
+.portfolio-item:focus-within .hover-item {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
 }
 
 /* Contact section */
@@ -530,7 +574,7 @@ a.icon:hover i {
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    color: var(--color-white);
+    color: var(--color-grey6);
     transition: var(--main-transition);
 }
 
