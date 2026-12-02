@@ -1,29 +1,19 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { getControlClass } from '../utils/sectionManager';
 
-const Controls = ({ activeSection }) => {
-  const controls = [
-    { id: 'home', icon: 'fas fa-home', path: '/' },
-    { id: 'about', icon: 'fas fa-user', path: '/about' },
-    { id: 'portfolio', icon: 'fas fa-briefcase', path: '/portfolio' },
-    { id: 'contact', icon: 'fas fa-envelope-open', path: '/contact' },
-  ];
-
-  return (
-    <div className="controls">
-      {controls.map((control) => (
-        <Link
-          key={control.id}
-          to={control.path}
-          className={`control control-${control.id} ${getControlClass(control.id, activeSection)}`}
-          style={{ textDecoration: 'none' }}
-        >
-          <i className={control.icon}></i>
-        </Link>
-      ))}
-    </div>
-  );
-};
+const Controls = ({ sections, activeSection }) => (
+  <nav className="controls" aria-label="Sections">
+    {sections.map(({ id, label, icon }) => (
+      <a
+        key={id}
+        href={`#${id}`}
+        aria-label={label}
+        aria-current={activeSection === id ? 'location' : undefined}
+        className={`control control-${id} ${activeSection === id ? 'active-btn' : ''}`}
+      >
+        <i className={icon}></i>
+      </a>
+    ))}
+  </nav>
+);
 
 export default Controls;

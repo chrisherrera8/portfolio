@@ -11,3 +11,6 @@ dist/
 
 # IDE
 .vscode/
+
+# Local notes
+docs/

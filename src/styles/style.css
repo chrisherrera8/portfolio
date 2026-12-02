@@ -22,6 +22,16 @@
     --box-shadow1: 0 3px 15px rgba(0,0,0,0.3);
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body {
     background-color: var(--color-primary);
     font-family: 'Poppins', sans-serif;
@@ -46,34 +56,38 @@ header {
 section {
     min-height: 100vh;
     width: 100%;
-    position: absolute;
-    left: 0;
-    top: 0;
     padding: 3rem 18rem;
 }
 
 .section {
-    transform: translateY(-100%) scale(0);
-    transition: var(--main-transition);
+    display: block;
     background-color: var(--color-primary);
 }
 
-.sec1, .sec2, .sec3, .sec4, .sec5 {
-    display: none;
-    transform: translateY(0) scale(1);
+/* Entrance animation: each section's content fades in every time the
+   section scrolls into view (useRevealOnScroll toggles .in-view). It slides up
+   when scrolling down, and down when scrolling back up (.from-above). The
+   section itself doesn't move, so scroll positions stay accurate. */
+.section > * {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.6s ease-out, transform 1.6s ease-out;
 }
 
-.active {
-    display: block;
-    animation: scaleAnim 1s ease-in-out;
+.section.from-above > * {
+    transform: translateY(-40px);
 }
 
-@keyframes scaleAnim {
-    0% {
-        transform: translateY(-100%) scaleY(0);
-    }
-    100% {
-        transform: translateY(0) scaleY(1);
+.section.in-view > * {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section > * {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }
 

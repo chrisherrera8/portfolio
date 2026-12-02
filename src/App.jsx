@@ -1,46 +1,28 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import About from './components/About';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Controls from './components/Controls';
+import useActiveSection from './hooks/useActiveSection';
+import useRevealOnScroll from './hooks/useRevealOnScroll';
+import useSectionSnap from './hooks/useSectionSnap';
+import { SECTIONS } from './sections';
 import './styles/tailwind.css';
 
-function AppContent() {
-  const location = useLocation();
-  
-  // Map routes to section paths
-  const getSectionFromPath = () => {
-    const path = location.pathname.replace('/', '') || 'home';
-    return path === '' ? 'home' : path;
-  };
-
-  const currentSection = getSectionFromPath();
+function App() {
+  const activeSection = useActiveSection();
+  useRevealOnScroll();
+  useSectionSnap();
 
   return (
     <div className="main-content">
-      <Routes>
-        <Route path="/" element={<Navigate to="/home" replace />} />
-        <Route path="/home" element={<Header />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-      <Controls activeSection={currentSection} />
+      <Header />
+      <About />
+      <Portfolio />
+      <Contact />
+      <Controls sections={SECTIONS} activeSection={activeSection} />
     </div>
-  );
-}
-
-function App() {
-  // Use /portfolio basename only in production (GitHub Pages)
-  // Use / basename in development (localhost)
-  const basename = import.meta.env.PROD ? '/portfolio' : '/';
-  
-  return (
-    <BrowserRouter basename={basename}>
-      <AppContent />
-    </BrowserRouter>
   );
 }
 
