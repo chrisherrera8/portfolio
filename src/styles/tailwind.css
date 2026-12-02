@@ -1,0 +1,30 @@
+/* Tailwind without its preflight reset: preflight changes heading weights,
+   line-height and image display, which the existing styles rely on.
+   Once style.css is fully converted, replace these three lines with
+   `@import "tailwindcss";`. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Existing hand-written styles. Kept in the components layer so Tailwind
+   utilities override them as components are converted. */
+@import "./style.css" layer(components);
+
+@theme {
+  --color-primary: #b0abab;
+  --color-secondary: #ac2936;
+  --color-grey0: #f8f8f8;
+  --color-grey1: #dbe1e8;
+  --color-grey2: #b2becd;
+  --color-grey3: #6c7983;
+  --color-grey4: #454e56;
+  --color-grey5: #2a2e35;
+  --color-grey6: #12181b;
+
+  --radius-sm2: 14px;
+
+  --shadow-custom: 0 3px 15px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 1px 2px 15px rgba(0, 0, 0, 1);
+
+  --font-poppins: 'Poppins', sans-serif;
+}
