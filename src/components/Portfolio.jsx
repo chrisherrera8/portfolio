@@ -47,7 +47,7 @@ const Portfolio = () => {
   return (
     <section className="section sec3 portfolio" id="portfolio">
       <div className="main-title">
-        <TypedTitle parts={[{ text: 'My ' }, { text: 'Portfolio', highlight: true }]} />
+        <TypedTitle parts={[{ text: 'Personal ' }, { text: 'Projects', highlight: true }]} />
       </div>
       <p className="portfolio-text">Here is some of the projects I've worked on in the past.</p>
       <div className="portfolios">
