@@ -3,7 +3,7 @@ import resume from './static_files/Resume.pdf';
 
 const ContactItem = ({ icon, label, value }) => (
   <div className="contact-item">
-    <div className="icon">
+    <div className="contact-label">
       <i className={icon}></i>
       <span>{label}</span>
     </div>
@@ -28,12 +28,12 @@ const Contact = () => {
               <ContactItem
                 icon="fas fa-user-graduate"
                 label="Education"
-                value="Computer Science"
+                value="Bachelors in Computer Science"
               />
               <ContactItem
                 icon="fas fa-map-marker-alt"
                 label="Location"
-                value="Long Beach, CA"
+                value="Los Angeles, CA"
               />
               <ContactItem
                 icon="fas fa-envelope-open"
