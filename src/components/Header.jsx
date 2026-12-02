@@ -7,7 +7,6 @@ const Header = () => {
     <header className="section sec1 header" id="home">
       <div className="header-content">
         <div className="left-header">
-          <div className="h-shape"></div>
           <div className="image">
             <img src={meImage} alt="Christian Herrera" />
           </div>
