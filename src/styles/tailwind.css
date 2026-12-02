@@ -11,8 +11,8 @@
 @import "./style.css" layer(components);
 
 @theme {
-  --color-primary: #b0abab;
-  --color-secondary: #14532d;
+  --color-primary: #2a2e35;
+  --color-secondary: #f59e0b;
   --color-grey0: #f8f8f8;
   --color-grey1: #dbe1e8;
   --color-grey2: #b2becd;
