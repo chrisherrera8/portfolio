@@ -9,11 +9,7 @@ import { SECTIONS } from './sections';
 import './styles/tailwind.css';
 
 function App() {
-  const [activeSection] = useActiveSection();
-
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const activeSection = useActiveSection();
 
   return (
     <div className="main-content">
@@ -21,11 +17,7 @@ function App() {
       <About />
       <Portfolio />
       <Contact />
-      <Controls
-        sections={SECTIONS}
-        activeSection={activeSection}
-        onSelect={scrollToSection}
-      />
+      <Controls sections={SECTIONS} activeSection={activeSection} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Controls = ({ sections, activeSection, onSelect }) => (
+const Controls = ({ sections, activeSection }) => (
   <nav className="controls" aria-label="Sections">
     {sections.map(({ id, icon }) => (
       <a
@@ -9,10 +9,6 @@ const Controls = ({ sections, activeSection, onSelect }) => (
         aria-label={id}
         aria-current={activeSection === id ? 'true' : undefined}
         className={`control control-${id} ${activeSection === id ? 'active-btn' : ''}`}
-        onClick={(e) => {
-          e.preventDefault();
-          onSelect(id);
-        }}
       >
         <i className={icon}></i>
       </a>

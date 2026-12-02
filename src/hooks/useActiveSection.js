@@ -44,5 +44,5 @@ export default function useActiveSection() {
     };
   }, []);
 
-  return [active, setActive];
+  return active;
 }
