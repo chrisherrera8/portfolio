@@ -1,4 +1,5 @@
 import React from 'react';
+import TypedTitle from './TypedTitle';
 
 const AboutItem = ({ largeText, smallText }) => (
   <div className="about-item">
@@ -25,7 +26,7 @@ const About = () => {
   return (
     <section className="section sec2 about" id="about">
       <div className="main-title">
-        <h2>About <span>me</span></h2>
+        <TypedTitle parts={[{ text: 'About ' }, { text: 'Me', highlight: true }]} />
       </div>
       <div className="about-container">
         <div className="left-about">

@@ -1,4 +1,5 @@
 import React from 'react';
+import TypedTitle from './TypedTitle';
 
 const ContactItem = ({ icon, label, value, href }) => (
   <div className="contact-item">
@@ -15,7 +16,7 @@ const Contact = () => {
     <section className="section sec5 contact" id="contact">
       <div className="contact-container">
         <div className="main-title">
-          <h2>Get In <span>Touch</span></h2>
+          <TypedTitle parts={[{ text: 'Get In ' }, { text: 'Touch', highlight: true }]} />
         </div>
         <div className="contact-content">
           <p>

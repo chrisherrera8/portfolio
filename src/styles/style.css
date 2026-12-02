@@ -178,7 +178,7 @@ section {
     font-size: 3rem;
 }
 
-.name span {
+.name .highlight {
     color: var(--color-secondary);
 }
 
@@ -252,13 +252,54 @@ section {
 
 .main-title h2 {
     position: relative;
-    text-transform: uppercase;
     font-size: 4rem;
     font-weight: 700;
 }
 
-.main-title h2 span {
+.main-title h2 .highlight {
     color: var(--color-secondary);
+}
+
+/* Typing effect (TypedTitle): letters not yet typed keep their space but are
+   invisible, and a blinking caret follows the last typed letter. */
+.typed-title .untyped {
+    visibility: hidden;
+}
+
+.typed-caret {
+    position: relative;
+    display: inline-block;
+    width: 0;
+}
+
+.typed-caret::after {
+    content: '';
+    position: absolute;
+    left: 0.08em;
+    bottom: -0.1em;
+    width: 0.08em;
+    height: 0.9em;
+    background-color: var(--color-secondary);
+    animation: caret-blink 0.8s step-end infinite;
+}
+
+/* Once typing finishes, blink a few more times, then fade the caret away. */
+.typed-caret.done::after {
+    animation: caret-blink 0.8s step-end 3, caret-fade 0.4s ease-out 2.4s forwards;
+}
+
+@keyframes caret-blink {
+    50% { opacity: 0; }
+}
+
+@keyframes caret-fade {
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typed-caret {
+        display: none;
+    }
 }
 
 .main-title h2 .bg-text {
