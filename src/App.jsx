@@ -5,7 +5,7 @@ import About from './components/About';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Controls from './components/Controls';
-import './styles/style.css';
+import './styles/tailwind.css';
 
 function AppContent() {
   const location = useLocation();
