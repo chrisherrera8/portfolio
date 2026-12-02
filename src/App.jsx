@@ -16,10 +16,9 @@ export const SECTIONS = [
 
 function App() {
   const sectionIds = SECTIONS.map((s) => s.id);
-  const [activeSection, setActiveSection] = useActiveSection(sectionIds);
+  const [activeSection] = useActiveSection(sectionIds);
 
   const scrollToSection = (id) => {
-    setActiveSection(id);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
