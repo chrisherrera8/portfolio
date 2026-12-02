@@ -1,4 +1,5 @@
 import React from 'react';
+import resume from './static_files/Resume.pdf';
 
 const ContactItem = ({ icon, label, value }) => (
   <div className="contact-item">
@@ -71,7 +72,7 @@ const Contact = () => {
                 <textarea required cols="15" rows="10" placeholder="Message here.."></textarea>
               </div>
               <div className="submit-btn">
-                <a href="static_files/Resume.docx" download className="main-btn">
+                <a href={resume} download className="main-btn">
                   <span className="btn-text">Download Resume</span>
                   <span className="btn-icon"><i className="fas fa-download"></i></span>
                 </a>

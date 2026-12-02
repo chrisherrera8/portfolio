@@ -1,4 +1,7 @@
 import React from 'react';
+import spotilyApp from './img/spotilyrics-app-img.png';
+import spotilyBackend from './img/spotilyrics-backend.png';
+import laVilla from './img/la-villa-img.jpg';
 
 const PortfolioItem = ({ image, github, link }) => (
   <div className="portfolio-item">
@@ -24,17 +27,17 @@ const PortfolioItem = ({ image, github, link }) => (
 const Portfolio = () => {
   const projects = [
     {
-      image: 'img/spotilyrics-app-img.png',
+      image: spotilyApp,
       github: 'https://github.com/chris88herr/spotily-front-end',
       link: 'https://spotily-app-front-end.herokuapp.com/',
     },
     {
-      image: 'img/spotilyrics-backend.png',
+      image: spotilyBackend,
       github: 'https://github.com/chris88herr/spotily-back-end',
       link: null,
     },
     {
-      image: 'img/la-villa-img.jpg',
+      image: laVilla,
       github: 'https://github.com/lavill491/LaVilla',
       link: null,
     },

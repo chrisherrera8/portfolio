@@ -1,4 +1,5 @@
 import React from 'react';
+import resume from './static_files/Resume.pdf';
 import meImage from './img/me.png';
 
 const Header = () => {
@@ -21,7 +22,7 @@ const Header = () => {
             as I work on personal projects in the future :)
           </p>
           <div className="btn-container">
-            <a href="static_files/Resume.docx" download className="main-btn">
+            <a href={resume} download className="main-btn">
               <span className="btn-text">Download Resume</span>
               <span className="btn-icon"><i className="fas fa-download"></i></span>
             </a>
