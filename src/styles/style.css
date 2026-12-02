@@ -64,6 +64,33 @@ section {
     background-color: var(--color-primary);
 }
 
+/* Entrance animation: each section's content fades in every time the
+   section scrolls into view (useRevealOnScroll toggles .in-view). It slides up
+   when scrolling down, and down when scrolling back up (.from-above). The
+   section itself doesn't move, so scroll positions stay accurate. */
+.section > * {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.6s ease-out, transform 1.6s ease-out;
+}
+
+.section.from-above > * {
+    transform: translateY(-40px);
+}
+
+.section.in-view > * {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section > * {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 /* Controls */
 .controls {
     position: fixed;
