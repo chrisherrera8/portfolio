@@ -202,10 +202,17 @@ section {
     align-self: flex-start;
     align-items: center;
     overflow: hidden;
+    isolation: isolate;
 }
 
 .btn-text {
     padding: 0 2rem;
+    transition: color .4s ease;
+}
+
+.main-btn:hover .btn-text,
+.main-btn:focus-visible .btn-text {
+    color: var(--color-grey6);
 }
 
 .btn-icon {
@@ -217,21 +224,24 @@ section {
     padding: 1rem;
 }
 
+/* Hover: secondary color fills the button from right to left, then clears from left to right */
 .main-btn::before {
     content: '';
     position: absolute;
     top: 0;
-    right: 0;
-    transform: translateX(50%);
-    transition: var(--main-transition);
-    z-index: -1;
-}
-
-.main-btn:hover::before {
+    left: 0;
     width: 100%;
     height: 100%;
     background-color: var(--color-secondary);
-    transform: translateX(0);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .4s ease;
+    z-index: -1;
+}
+
+.main-btn:hover::before,
+.main-btn:focus-visible::before {
+    transform: scaleX(1);
 }
 
 /* Main title */
