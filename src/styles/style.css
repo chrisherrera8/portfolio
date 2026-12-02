@@ -275,11 +275,15 @@ section {
 }
 
 /* About section */
+.about {
+    padding-bottom: 1.5rem;
+}
+
 .about-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    padding-top: 3.5rem;
-    padding-bottom: 5rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
     grid-gap: 2rem;
 }
 
@@ -324,7 +328,7 @@ section {
 }
 
 .large-text {
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 700;
     padding-left: 1rem;
     color: var(--color-secondary);
@@ -334,9 +338,9 @@ section {
     padding-left: 1rem;
     position: relative;
     text-transform: uppercase;
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--color-grey1);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 .about-text::before {
@@ -351,14 +355,16 @@ section {
 
 /* About stats */
 .about-stats {
-    padding-bottom: 4rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 2rem;
 }
 
 .stat-title {
     text-transform: uppercase;
     font-size: 1.4rem;
     text-align: center;
-    padding: 3.5rem 0;
+    padding-bottom: 1.5rem;
     position: relative;
 }
 
@@ -606,7 +612,8 @@ section {
         grid-template-columns: 1fr;
     }
 
-    .right-about {
+    .right-about,
+    .about-stats {
         grid-template-columns: 1fr;
     }
 
