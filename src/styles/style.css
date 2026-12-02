@@ -457,28 +457,27 @@ a.icon:hover i {
 }
 
 /* Contact section */
-.contact-content {
+.section.contact {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-content {
+    max-width: 560px;
+    margin: 0 auto;
     padding-top: 3.5rem;
+    text-align: center;
 }
 
-.left-contact {
-    flex: 2;
-}
-
-.left-contact h4 {
-    margin-top: 1rem;
-    font-size: 2rem;
-    text-transform: uppercase;
-}
-
-.left-contact p {
+.contact-content p {
     margin: 1rem 0;
     line-height: 2rem;
 }
 
 .contact-info {
     margin: 2rem 0;
+    text-align: left;
 }
 
 .contact-item {
@@ -486,6 +485,16 @@ a.icon:hover i {
     align-items: center;
     justify-content: space-between;
     margin: 1.5rem 0;
+}
+
+.contact-item > a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--main-transition);
+}
+
+.contact-item > a:hover {
+    color: var(--color-secondary);
 }
 
 .contact-label {
@@ -505,45 +514,11 @@ a.icon:hover i {
     font-weight: 600;
 }
 
-.right-contact {
-    flex: 3;
-    margin-left: 3rem;
-}
-
-.input-control {
-    margin: 1.5rem 0;
-}
-
-.input-control input,
-.input-control textarea {
-    border-radius: 30px;
-    font-weight: inherit;
-    font-size: inherit;
-    font-family: inherit;
-    padding: 0.8rem 1.1rem;
-    outline: none;
-    border: none;
-    background-color: var(--color-grey5);
-    width: 100%;
-    color: var(--color-white);
-    resize: none;
-}
-
-.i-c-2 {
-    display: flex;
-}
-
-.i-c-2 input:last-child {
-    margin-left: 1.5rem;
-}
-
 .contact-icons {
     display: flex;
+    justify-content: center;
+    gap: 1.5rem;
     margin-top: 2rem;
-}
-
-.contact-icon {
-    margin-right: 1.5rem;
 }
 
 .contact-icon a {
@@ -562,17 +537,6 @@ a.icon:hover i {
 .contact-icon a:hover {
     background-color: var(--color-white);
     color: var(--color-black);
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-}
-
-.submit-btn {
-    display: flex;
-    justify-content: flex-start;
-    margin-top: 1.5rem;
 }
 
 /* Responsive */
@@ -610,23 +574,5 @@ a.icon:hover i {
 
     .portfolios {
         grid-template-columns: 1fr;
-    }
-
-    .contact-content {
-        flex-direction: column;
-    }
-
-    .right-contact {
-        margin-left: 0;
-        margin-top: 2rem;
-    }
-
-    .i-c-2 {
-        flex-direction: column;
-    }
-
-    .i-c-2 input:last-child {
-        margin-left: 0;
-        margin-top: 1.5rem;
     }
 }
