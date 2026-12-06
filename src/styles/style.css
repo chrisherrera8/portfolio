@@ -176,10 +176,6 @@ section {
     filter: grayscale(100%);
 }
 
-.image img:hover {
-    filter: grayscale(0);
-}
-
 /* Header photo as a point cloud (PointCloudImage.jsx). The circle stays as
    the hover target (border-radius limits where the pointer counts), and the
    canvas sits centered over it at 2.2x its size so the cloud, spread to 2x,
@@ -209,6 +205,28 @@ section {
 
 /* Kept (not display: none) so screen readers still read the alt text. */
 .point-cloud.is-ready img {
+    opacity: 0;
+}
+
+/* Header photo with the old TV static hover effect (TvStaticImage.jsx). The
+   canvas covers the circle exactly; the shader cuts the circle itself, and
+   the border-radius here keeps the corners clean too. Until WebGL is ready
+   (or with no WebGL, reduced motion, or on phones) the plain photo shows. */
+.left-header .tv-static {
+    position: relative;
+}
+
+.tv-static canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Kept (not display: none) so screen readers still read the alt text. */
+.tv-static.is-ready img {
     opacity: 0;
 }
 
