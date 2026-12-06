@@ -136,13 +136,15 @@ section {
 /* Header content */
 .header-content {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    /* Photo column takes 25% of the width, the text column the rest. */
+    grid-template-columns: 1fr 3fr;
     height: 100%;
 }
 
 .left-header {
     display: flex;
     align-items: center;
+    justify-content: center;
     position: relative;
 }
 
@@ -153,6 +155,17 @@ section {
     margin-left: 4rem;
     background-color: var(--color-black);
     transition: var(--main-transition);
+}
+
+/* Header photo: a circle centered in the first column. margin-left: 0 undoes
+   .image's 4rem offset so the circle sits in the middle. */
+.left-header .image {
+    height: 30.5vh;
+    width: auto;
+    margin-left: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
 }
 
 .image img {
