@@ -61,6 +61,28 @@ float bar(float y, float period, float offset, float dir, float width) {
   return exp(-(d * d) / (width * width));
 }
 
+// Smooth random value over time (0..1): eases between a new random value at
+// each whole step, so whatever follows it wanders up and down at random.
+float noise1(float t, float k) {
+  float i = floor(t);
+  float f = fract(t);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(hash12(vec2(i, k)), hash12(vec2(i + 1.0, k)), f);
+}
+
+// One thick tracking line, like a worn tape: it drifts up and down at random,
+// changes thickness, and breaks into noisy segments along its length.
+// y is in device px (moves with the twitch). Returns 0..1 coverage.
+float trackLine(vec2 frag, float y, float k, float speed) {
+  float pos = mix(0.05, 0.95, noise1(uTime * speed, k)) * uRes.y;
+  float thick = mix(3.0, 9.0, noise1(uTime * 1.3, k + 7.0)) * uDpr;
+  float d = abs(y - pos);
+  float m = 1.0 - smoothstep(thick * 0.5, thick * 0.5 + uDpr, d);
+  // Broken along x, re-rolled about 20 times a second.
+  float seg = hash12(vec2(floor(frag.x / (uDpr * 14.0)), floor(uTime * 20.0) + k * 13.0));
+  return m * mix(0.35, 1.0, smoothstep(0.15, 0.4, seg));
+}
+
 void main() {
   vec2 frag = gl_FragCoord.xy;
   vec2 uv = frag / uRes;
@@ -105,6 +127,14 @@ void main() {
     float n = hash12(floor(frag / cell) + uSeed);
     col += (n - 0.5) * 0.14;
 
+    // Three thick tracking lines, each wandering on its own random path.
+    float ty = frag.y + uJump;
+    float track = max(max(trackLine(frag, ty, 1.0, 0.45),
+                          trackLine(frag, ty, 2.0, 0.60)),
+                          trackLine(frag, ty, 3.0, 0.35));
+    // Washed-out and noisy where a line passes, like damaged tape.
+    vec3 streak = vec3(0.80, 0.74, 0.64) * (0.6 + 0.4 * n);
+    col = mix(col, streak, track * 0.55);
 
     // Slight pale brown vignette that follows the circle.
     float v = smoothstep(0.45, 1.0, r);
