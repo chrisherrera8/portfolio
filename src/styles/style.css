@@ -136,13 +136,15 @@ section {
 /* Header content */
 .header-content {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    /* Photo column takes 25% of the width, the text column the rest. */
+    grid-template-columns: 1fr 3fr;
     height: 100%;
 }
 
 .left-header {
     display: flex;
     align-items: center;
+    justify-content: center;
     position: relative;
 }
 
@@ -155,6 +157,17 @@ section {
     transition: var(--main-transition);
 }
 
+/* Header photo: a circle centered in the first column. margin-left: 0 undoes
+   .image's 4rem offset so the circle sits in the middle. */
+.left-header .image {
+    height: 30.5vh;
+    width: auto;
+    margin-left: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
 .image img {
     width: 100%;
     height: 100%;
@@ -165,6 +178,38 @@ section {
 
 .image img:hover {
     filter: grayscale(0);
+}
+
+/* Header photo as a point cloud (PointCloudImage.jsx). The circle stays as
+   the hover target (border-radius limits where the pointer counts), and the
+   canvas sits centered over it at 2.2x its size so the cloud, spread to 2x,
+   still fits. Until WebGL is ready the plain photo shows as before. */
+.left-header .point-cloud {
+    position: relative;
+    overflow: visible;
+}
+
+.point-cloud canvas {
+    position: absolute;
+    width: 220%;
+    height: 220%;
+    left: -60%;
+    top: -60%;
+    pointer-events: none;
+}
+
+/* overflow is visible now, so round the photo itself. */
+.left-header .point-cloud img {
+    border-radius: 50%;
+}
+
+.left-header .point-cloud.is-ready {
+    background-color: transparent;
+}
+
+/* Kept (not display: none) so screen readers still read the alt text. */
+.point-cloud.is-ready img {
+    opacity: 0;
 }
 
 .right-header {

@@ -1,5 +1,6 @@
 import React from 'react';
 import TypedTitle from './TypedTitle';
+import PointCloudImage from './PointCloudImage';
 import resume from './static_files/Resume.pdf';
 import meImage from './img/me.png';
 
@@ -8,9 +9,7 @@ const Header = () => {
     <header className="section sec1 header" id="home">
       <div className="header-content">
         <div className="left-header">
-          <div className="image">
-            <img src={meImage} alt="Christian Herrera" />
-          </div>
+          <PointCloudImage className="image" src={meImage} alt="Christian Herrera" />
         </div>
         <div className="right-header">
           <TypedTitle
