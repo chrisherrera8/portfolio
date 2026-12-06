@@ -1,7 +1,7 @@
-// Small WebGL helpers shared by the header photo effects
-// (PointCloudImage.jsx and TvStaticImage.jsx).
+// Small WebGL helpers for canvas effects (used by components/TvStaticImage/).
 
-export function compile(gl, type, source) {
+// Compiles one shader. Throws the info log if it fails.
+function compileShader(gl, type, source) {
   const shader = gl.createShader(type);
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
@@ -16,10 +16,10 @@ export function compile(gl, type, source) {
 // Compiles both shaders and links them. Throws the info log if either step
 // fails. The shaders are deleted once linked; the program keeps them alive.
 export function createProgram(gl, vsSource, fsSource) {
-  const vs = compile(gl, gl.VERTEX_SHADER, vsSource);
+  const vs = compileShader(gl, gl.VERTEX_SHADER, vsSource);
   let fs;
   try {
-    fs = compile(gl, gl.FRAGMENT_SHADER, fsSource);
+    fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
   } catch (err) {
     gl.deleteShader(vs);
     throw err;
@@ -50,6 +50,11 @@ export function fitCanvas(canvas) {
     return true;
   }
   return false;
+}
+
+// Device px per CSS px of the canvas's drawing buffer, as fitCanvas set it.
+export function deviceRatio(canvas) {
+  return canvas.width / (canvas.clientWidth || canvas.width);
 }
 
 // Keeps the drawing buffer at the canvas's on-screen size and calls onResize
