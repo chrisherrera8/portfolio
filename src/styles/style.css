@@ -436,6 +436,11 @@ section {
     margin-top: 3rem;
 }
 
+/* A single project gets the full row, centered. */
+.portfolios:has(> .portfolio-item:only-child) {
+    grid-template-columns: 1fr;
+}
+
 .portfolio-item {
     position: relative;
     justify-self: center;
@@ -447,13 +452,118 @@ section {
     transition: transform .35s ease, box-shadow .35s ease;
 }
 
+/* Undo the header photo's .image sizing (68% wide, 4rem left margin),
+   which pushed project images off center. */
+.portfolio-item .image {
+    width: auto;
+    height: auto;
+    margin-left: 0;
+    border-radius: 0;
+}
+
 .portfolio-item img {
     display: block;
     width: auto;
     max-width: 100%;
     height: 300px;
     object-fit: cover;
-    border-radius: 15px;
+}
+
+/* A card with a description keeps the image's height. The image area takes
+   whatever space the description leaves, so as the description grows on
+   hover the card stays the same size. */
+.portfolio-item:has(.portfolio-info) {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: #000;
+}
+
+.portfolio-item:has(.portfolio-info) .image {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Keep the logo centered in the space above the description: the image's
+   top sits at the middle of that space, then moves up by the logo's center,
+   which is 45.5% of the way down the Spotily image. As the description grows
+   on hover the space shrinks and the logo slides up with it. */
+.portfolio-item:has(.portfolio-info) .image img {
+    position: relative;
+    top: 50%;
+    transform: translateY(-45.5%);
+}
+
+/* Spans the card edge to edge. width: 0 + min-width keeps the text from
+   widening the card past the image. The panel's height comes from
+   .portfolio-info-text, so as that grows on hover the logo slides up with it. */
+.portfolio-info {
+    position: relative;
+    width: 0;
+    min-width: 100%;
+    padding: .6rem 1rem .75rem;
+    /* Keeps the glass layer (z-index: -1) behind the text but above the image. */
+    isolation: isolate;
+    /* Left, not centered: the hidden rest of the text shares the first
+       sentence's last line, so centering would offset what is visible. */
+    text-align: left;
+}
+
+/* The glass, on its own layer behind the text so the mask that fades it
+   toward the bottom doesn't fade the words too. */
+.portfolio-info::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+/* Clipped to the first sentence's lines; --collapsed and --expanded are
+   measured by the Description component. */
+.portfolio-info-text {
+    height: var(--collapsed, auto);
+    overflow: hidden;
+    transition: height .4s ease;
+}
+
+.portfolio-info-more {
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.portfolio-info p {
+    font-size: .9rem;
+    line-height: 1.55;
+    color: var(--color-grey1);
+}
+
+.portfolio-item:hover .portfolio-info::before,
+.portfolio-item:focus-within .portfolio-info::before {
+    opacity: 1;
+}
+
+.portfolio-item:hover .portfolio-info-text,
+.portfolio-item:focus-within .portfolio-info-text {
+    height: var(--expanded, auto);
+}
+
+.portfolio-item:hover .portfolio-info-more,
+.portfolio-item:focus-within .portfolio-info-more {
+    opacity: 1;
+}
+
+.portfolio-item:hover .portfolio-info p,
+.portfolio-item:focus-within .portfolio-info p {
+    color: var(--color-white);
 }
 
 /* Hover effect: lift and glow */
@@ -535,10 +645,72 @@ a.icon:hover i {
     color: var(--color-black);
 }
 
+/* Color the logo when anywhere on the card is hovered, not just the image. */
+.portfolio-item:hover .image img,
+.portfolio-item:focus-within .image img {
+    filter: grayscale(0);
+}
+
 .portfolio-item:hover .hover-item,
 .portfolio-item:focus-within .hover-item {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Narrow screens and touch screens: no hover reveal. The card is too narrow
+   to fit the full description over the logo, and touch has no hover, so the
+   card grows to fit: the whole image, then the whole description, with the
+   links always showing. */
+@media (max-width: 768px), (hover: none) {
+    .portfolio-item:has(.portfolio-info) {
+        height: auto;
+    }
+
+    .portfolio-item:has(.portfolio-info) .image {
+        flex: none;
+    }
+
+    .portfolio-item:has(.portfolio-info) .image img {
+        position: static;
+        height: auto;
+        max-height: 300px;
+        transform: none;
+        filter: grayscale(0);
+    }
+
+    .portfolio-item .portfolio-info-text {
+        height: auto;
+    }
+
+    .portfolio-item .portfolio-info::before,
+    .portfolio-item .portfolio-info-more,
+    .portfolio-item .hover-item {
+        opacity: 1;
+    }
+
+    .portfolio-item .hover-item {
+        transform: none;
+    }
+
+    .portfolio-item .portfolio-info p {
+        color: var(--color-white);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-item,
+    .portfolio-item .image img,
+    .portfolio-item .portfolio-info::before,
+    .portfolio-item .portfolio-info-text,
+    .portfolio-item .portfolio-info-more,
+    .portfolio-item .hover-item {
+        transition: none;
+    }
+
+    .portfolio-item:hover,
+    .portfolio-item:focus-within {
+        transform: none;
+    }
 }
 
 /* Contact section */
