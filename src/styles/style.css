@@ -657,6 +657,62 @@ a.icon:hover i {
     transform: translateY(0);
 }
 
+/* Narrow screens and touch screens: no hover reveal. The card is too narrow
+   to fit the full description over the logo, and touch has no hover, so the
+   card grows to fit: the whole image, then the whole description, with the
+   links always showing. */
+@media (max-width: 768px), (hover: none) {
+    .portfolio-item:has(.portfolio-info) {
+        height: auto;
+    }
+
+    .portfolio-item:has(.portfolio-info) .image {
+        flex: none;
+    }
+
+    .portfolio-item:has(.portfolio-info) .image img {
+        position: static;
+        height: auto;
+        max-height: 300px;
+        transform: none;
+        filter: grayscale(0);
+    }
+
+    .portfolio-item .portfolio-info-text {
+        height: auto;
+    }
+
+    .portfolio-item .portfolio-info::before,
+    .portfolio-item .portfolio-info-more,
+    .portfolio-item .hover-item {
+        opacity: 1;
+    }
+
+    .portfolio-item .hover-item {
+        transform: none;
+    }
+
+    .portfolio-item .portfolio-info p {
+        color: var(--color-white);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-item,
+    .portfolio-item .image img,
+    .portfolio-item .portfolio-info::before,
+    .portfolio-item .portfolio-info-text,
+    .portfolio-item .portfolio-info-more,
+    .portfolio-item .hover-item {
+        transition: none;
+    }
+
+    .portfolio-item:hover,
+    .portfolio-item:focus-within {
+        transform: none;
+    }
+}
+
 /* Contact section */
 .section.contact {
     display: flex;
