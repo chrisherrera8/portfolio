@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createProgram, fitCanvas, observeCanvasSize, onContextLost } from '../lib/webgl';
 
 // Draws a photo as a cloud of round points with WebGL. Hovering the photo
 // (or tapping it on a touch screen) spreads the cloud out to twice its width;
@@ -86,18 +87,6 @@ void main() {
   gl_FragColor = vec4(vColor, 1.0);
 }
 `;
-
-function compile(gl, type, source) {
-  const shader = gl.createShader(type);
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    const log = gl.getShaderInfoLog(shader);
-    gl.deleteShader(shader);
-    throw new Error(log);
-  }
-  return shader;
-}
 
 const FLOATS_PER_POINT = 7; // x, y, parentX, parentY, gray, parentGray, rand
 
@@ -249,29 +238,15 @@ const PointCloudImage = ({ src, alt, className = '' }) => {
     wrap.addEventListener('pointerdown', onDown);
     wrap.addEventListener('click', onClick);
 
-    // Keep the drawing buffer at the canvas's on-screen size (sharp on retina,
-    // capped at 2x to bound the pixel count).
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.round(canvas.clientWidth * dpr);
-      const h = Math.round(canvas.clientHeight * dpr);
-      if (w && h && (canvas.width !== w || canvas.height !== h)) {
-        canvas.width = w;
-        canvas.height = h;
-        draw();
-      }
-    };
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
+    // Keep the drawing buffer at the canvas's on-screen size.
+    const stopObserving = observeCanvasSize(canvas, draw);
 
-    const onContextLost = (e) => {
-      e.preventDefault();
+    const stopContextLost = onContextLost(canvas, () => {
       cancelAnimationFrame(raf);
       raf = 0;
       program = null;
       setReady(false); // fall back to the plain photo
-    };
-    canvas.addEventListener('webglcontextlost', onContextLost);
+    });
 
     const img = new Image();
     img.decoding = 'async';
@@ -281,17 +256,7 @@ const PointCloudImage = ({ src, alt, className = '' }) => {
         const points = samplePoints(img);
         count = points.length / FLOATS_PER_POINT;
 
-        const vs = compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-        const fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-        program = gl.createProgram();
-        gl.attachShader(program, vs);
-        gl.attachShader(program, fs);
-        gl.linkProgram(program);
-        gl.deleteShader(vs);
-        gl.deleteShader(fs);
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-          throw new Error(gl.getProgramInfoLog(program));
-        }
+        program = createProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
         gl.useProgram(program);
 
         buffer = gl.createBuffer();
@@ -317,7 +282,7 @@ const PointCloudImage = ({ src, alt, className = '' }) => {
         gl.uniform1f(gl.getUniformLocation(program, 'uFloat'), reduceMotion ? 0 : 1);
         gl.uniform1f(gl.getUniformLocation(program, 'uRadius'), RADIUS);
 
-        resize();
+        fitCanvas(canvas);
         draw();
         setReady(true);
       } catch (err) {
@@ -330,12 +295,12 @@ const PointCloudImage = ({ src, alt, className = '' }) => {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
-      ro.disconnect();
+      stopObserving();
       wrap.removeEventListener('pointerenter', onEnter);
       wrap.removeEventListener('pointerleave', onLeave);
       wrap.removeEventListener('pointerdown', onDown);
       wrap.removeEventListener('click', onClick);
-      canvas.removeEventListener('webglcontextlost', onContextLost);
+      stopContextLost();
       if (buffer) gl.deleteBuffer(buffer);
       if (program) gl.deleteProgram(program);
     };
