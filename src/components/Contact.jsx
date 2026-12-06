@@ -38,12 +38,12 @@ const Contact = () => {
           </div>
           <div className="contact-icons">
             <div className="contact-icon">
-              <a href="https://www.linkedin.com/in/chrisherrera10/" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/chrisherrera10/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i className="fab fa-linkedin"></i>
               </a>
             </div>
             <div className="contact-icon">
-              <a href="https://github.com/chris88herr" aria-label="GitHub">
+              <a href="https://github.com/chris88herr" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i className="fab fa-github"></i>
               </a>
             </div>

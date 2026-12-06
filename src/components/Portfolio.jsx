@@ -55,11 +55,11 @@ const PortfolioItem = ({ image, title, description, github, link }) => (
     <div className="hover-item">
       <h3>Project Source</h3>
       <div className="icons">
-        <a href={github} className="icon">
+        <a href={github} className="icon" target="_blank" rel="noopener noreferrer">
           <i className="fab fa-github"></i>
         </a>
         {link && (
-          <a href={link} className="icon">
+          <a href={link} className="icon" target="_blank" rel="noopener noreferrer">
             <i className="fas fa-angle-double-right"></i>
           </a>
         )}
