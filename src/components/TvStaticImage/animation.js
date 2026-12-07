@@ -5,12 +5,19 @@
 //   'rest' - no effect, no frames drawn
 //   'in'   - pointer is over the photo: fades in, then stays on
 //   'out'  - pointer has left: flickers on and off, then goes back to 'rest'
+//
+// While it shows, a short glitch now and then tears the photo into
+// horizontal bands that slide sideways by different distances.
 
 const FADE_IN_MS = 300;
 const LEAVE_MS = 400; // flicker on and off for this long after the pointer leaves
 const LEAVE_FLICKER_MS = 50; // each on/off step of that flicker
 const JUMP_EVERY_MS = [350, 700]; // random gap between twitches
 const JUMP_MS = 70; // how long each twitch holds
+const FIRST_GLITCH_MS = [200, 600]; // first glitch after entering
+const GLITCH_EVERY_MS = [500, 1000]; // random gap between glitches
+const GLITCH_MS = 440; // how long each glitch lasts
+const GLITCH_STEP_MS = 60; // the bands are re-cut this often during a glitch
 
 const randomBetween = ([lo, hi]) => lo + Math.random() * (hi - lo);
 
@@ -24,13 +31,23 @@ export function createEffectState() {
     nextJumpAt: 0,
     jumpUntil: 0,
     jumpDir: 1,
+    nextGlitchAt: 0,
+    glitchStart: 0,
+    glitchUntil: 0,
+    glitchStep: -1, // which GLITCH_STEP_MS step of the glitch we're in
+    glitchAmount: 0, // 0..1, how far the bands slide this step
+    glitchSeed: 0, // picks where the bands are cut and how far each slides
   };
 }
 
 // The pointer entered. Entering during the leave flicker carries on fading
 // in from where the fade had got to.
 export function enter(state, now) {
-  if (state.phase === 'rest') state.nextJumpAt = now + randomBetween(JUMP_EVERY_MS);
+  if (state.phase === 'rest') {
+    state.nextJumpAt = now + randomBetween(JUMP_EVERY_MS);
+    state.nextGlitchAt = now + randomBetween(FIRST_GLITCH_MS);
+    state.glitchUntil = 0;
+  }
   state.phase = 'in';
 }
 
@@ -76,4 +93,24 @@ export function jumpAt(state, now, dpr) {
     state.nextJumpAt = now + randomBetween(JUMP_EVERY_MS);
   }
   return now < state.jumpUntil ? state.jumpDir * Math.max(1, Math.round(dpr)) : 0;
+}
+
+// The glitch this frame: 0 most of the time; every 3-5 s, for GLITCH_MS, a
+// new band layout (state.glitchSeed) and strength every GLITCH_STEP_MS.
+// Returns 0..1; read state.glitchSeed alongside it.
+export function glitchAt(state, now) {
+  if (now >= state.nextGlitchAt) {
+    state.glitchStart = now;
+    state.glitchUntil = now + GLITCH_MS;
+    state.glitchStep = -1;
+    state.nextGlitchAt = now + randomBetween(GLITCH_EVERY_MS);
+  }
+  if (now >= state.glitchUntil) return 0;
+  const step = Math.floor((now - state.glitchStart) / GLITCH_STEP_MS);
+  if (step !== state.glitchStep) {
+    state.glitchStep = step;
+    state.glitchSeed = Math.random() * 1000;
+    state.glitchAmount = randomBetween([0.4, 1]);
+  }
+  return state.glitchAmount;
 }

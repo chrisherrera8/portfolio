@@ -1,16 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { deviceRatio, fitCanvas, observeCanvasSize, onContextLost } from '../../lib/webgl';
 import { createRenderer } from './renderer';
-import { createEffectState, enter, jumpAt, leave, strengthAt } from './animation';
+import { createEffectState, enter, glitchAt, jumpAt, leave, strengthAt } from './animation';
 
 // Shows a photo that, on hover, looks like old recorded footage: grain,
 // flickering scanlines, a 1 px twitch now and then, rolling bars, tracking
-// lines, a light sepia tint and a pale brown vignette. The photo stays clear
+// lines, a glitch that slides bands of the photo sideways every few seconds,
+// a light sepia tint and a pale brown vignette. The photo stays clear
 // underneath; nothing resizes.
 //
 // Files in this folder:
 //   index.jsx      this component: setup, pointer events, the frame loop
-//   animation.js   how strong the effect is each frame, and the twitches
+//   animation.js   how strong the effect is each frame, the twitches and glitches
 //   renderer.js    the WebGL setup and drawing of one frame
 //   tvStatic.frag  the shader that draws every layer of the effect
 //
@@ -60,7 +61,12 @@ const TvStaticImage = ({ src, alt, className = '' }) => {
         renderer.draw(); // back to the clean photo
         return;
       }
-      renderer.draw(strength, jumpAt(effect, now, deviceRatio(canvas)));
+      renderer.draw(
+        strength,
+        jumpAt(effect, now, deviceRatio(canvas)),
+        glitchAt(effect, now) * strength,
+        effect.glitchSeed,
+      );
       raf = requestAnimationFrame(tick);
     };
 

@@ -19,7 +19,7 @@ function croppedSquare(img) {
 
 // Uploads the shaders, a full-canvas square and the photo to the GPU.
 // bgColor is [r, g, b] in 0..255, drawn behind the photo's transparent parts.
-// Returns { draw(strength, jump), dispose() }. Throws if WebGL setup fails.
+// Returns { draw(strength, jump, glitch, glitchSeed), dispose() }. Throws if WebGL setup fails.
 export function createRenderer(gl, img, bgColor) {
   const { canvas } = gl;
   const program = createProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
@@ -56,13 +56,16 @@ export function createRenderer(gl, img, bgColor) {
     jump: uniform('uJump'),
     seed: uniform('uSeed'),
     scanFlicker: uniform('uScanFlicker'),
+    glitch: uniform('uGlitch'),
+    glitchSeed: uniform('uGlitchSeed'),
   };
   // These never change.
   gl.uniform1i(uniform('uTex'), 0);
   gl.uniform3f(uniform('uBg'), bgColor[0] / 255, bgColor[1] / 255, bgColor[2] / 255);
 
-  // Draws one frame. strength 0 is the plain photo; jump is in device px.
-  const draw = (strength = 0, jump = 0) => {
+  // Draws one frame. strength 0 is the plain photo; jump is in device px;
+  // glitch 0..1 is how far the torn bands slide, glitchSeed where they're cut.
+  const draw = (strength = 0, jump = 0, glitch = 0, glitchSeed = 0) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -74,6 +77,8 @@ export function createRenderer(gl, img, bgColor) {
     gl.uniform1f(uniforms.jump, jump);
     gl.uniform1f(uniforms.seed, Math.random() * 1000);
     gl.uniform1f(uniforms.scanFlicker, Math.random());
+    gl.uniform1f(uniforms.glitch, glitch);
+    gl.uniform1f(uniforms.glitchSeed, glitchSeed);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 

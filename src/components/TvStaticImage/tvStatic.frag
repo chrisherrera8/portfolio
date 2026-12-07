@@ -1,6 +1,7 @@
 // Draws the photo in a circle and, as uStrength goes from 0 to 1, layers the
 // old-footage look on top: sepia, rolling bars, scanlines, grain, tracking
-// lines and a vignette. Each layer is one short block in main() below.
+// lines and a vignette. During a glitch (uGlitch > 0) the photo is also torn
+// into horizontal bands that slide sideways. Each layer is one short block in main() below.
 
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -17,6 +18,8 @@ uniform float uJump;        // vertical twitch, device px
 uniform float uSeed;        // new every frame, for the grain
 uniform float uScanFlicker; // scanline darkness this frame, 0..1
 uniform vec3 uBg;           // the container's background, behind the photo
+uniform float uGlitch;      // 0 = no glitch, 1 = bands slide their full distance
+uniform float uGlitchSeed;  // new every glitch step: where the bands are cut
 
 // How strong each layer is at full effect. Tune the look here.
 const float SEPIA_MIX         = 0.45; // share of sepia over the gray photo
@@ -28,6 +31,11 @@ const float GRAIN_STRENGTH    = 0.14; // grain brightness range, +/- half this
 const float GRAIN_CELL_CSS    = 1.5;  // grain cell size in CSS px
 const float TRACKING_MIX      = 0.55; // how much a tracking line washes out
 const float VIGNETTE_MIX      = 0.45; // brown at the circle's edge
+const float GLITCH_SHIFT      = 0.22; // farthest a band slides, share of the width
+const float GLITCH_THICK_CSS  = 26.0; // height of the thick torn bands, CSS px
+const float GLITCH_THIN_CSS   = 4.0;  // height of the thin slices, CSS px
+const float GLITCH_THICK_ODDS = 0.5;  // share of thick bands that slide
+const float GLITCH_THIN_ODDS  = 0.15; // share of thin slices that slide
 
 const vec3 GRAY_WEIGHTS   = vec3(0.2126, 0.7152, 0.0722); // same as CSS grayscale()
 const vec3 SEPIA_TINT     = vec3(1.351, 1.203, 0.937);
@@ -72,6 +80,22 @@ float trackingLine(float x, float y, float seed, float speed) {
   return coverage * mix(0.35, 1.0, smoothstep(0.15, 0.4, segment));
 }
 
+// How far the row at y (device px) slides sideways during a glitch, in
+// device px. Thick bands and thin slices, each cut and moved at random by
+// uGlitchSeed; a thin slice that moves wins over the band it sits in.
+float glitchShift(float y) {
+  float thickH = GLITCH_THICK_CSS * uDpr;
+  float thick = floor(y / thickH + hash12(vec2(uGlitchSeed, 1.0)));
+  float thin = floor(y / (GLITCH_THIN_CSS * uDpr));
+  float shift = 0.0;
+  if (hash12(vec2(thick, uGlitchSeed)) < GLITCH_THICK_ODDS)
+    shift = hash12(vec2(thick, uGlitchSeed + 3.0)) * 2.0 - 1.0;
+  if (hash12(vec2(thin, uGlitchSeed + 17.0)) < GLITCH_THIN_ODDS)
+    shift = hash12(vec2(thin, uGlitchSeed + 5.0)) * 2.0 - 1.0;
+  // Square it, so most bands slide a little and a few slide far.
+  return sign(shift) * shift * shift * GLITCH_SHIFT * uRes.x;
+}
+
 void main() {
   vec2 frag = gl_FragCoord.xy; // device px, origin at the bottom left
   vec2 uv = frag / uRes;
@@ -85,7 +109,10 @@ void main() {
   // The photo and every line on it shift together by uJump. The texture is
   // clamped, so the edge row repeats instead of going blank or wrapping.
   float shiftedY = frag.y + uJump;
-  vec4 tex = texture2D(uTex, vec2(uv.x, shiftedY / uRes.y));
+  // During a glitch, each band of rows slides sideways by its own distance.
+  float shiftedX = frag.x;
+  if (uGlitch > 0.0) shiftedX -= uGlitch * glitchShift(shiftedY);
+  vec4 tex = texture2D(uTex, vec2(shiftedX / uRes.x, shiftedY / uRes.y));
 
   // Grayscale, to match the plain <img>. The photo has a transparent
   // background, so lay it over the container's background (as the page
