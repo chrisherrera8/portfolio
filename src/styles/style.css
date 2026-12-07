@@ -461,6 +461,12 @@ section {
 }
 
 /* Portfolio */
+/* Only as tall as its content: with one project, the full-screen minimum
+   every section gets left a large empty gap above Get in Touch. */
+.portfolio {
+    min-height: auto;
+}
+
 .portfolio-text {
     padding: 2rem 0;
     text-align: center;
