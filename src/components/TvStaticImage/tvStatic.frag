@@ -30,6 +30,10 @@ const float SCANLINE_GAP_CSS  = 3.0;  // CSS px from one scanline to the next
 const float GRAIN_STRENGTH    = 0.14; // grain brightness range, +/- half this
 const float GRAIN_CELL_CSS    = 1.5;  // grain cell size in CSS px
 const float TRACKING_MIX      = 0.55; // how much a tracking line washes out
+const float TRACKING_SPEED_MIN = 0.08; // slowest a tracking line wanders
+const float TRACKING_SPEED_MAX = 0.25; // fastest a tracking line wanders
+const float TRACKING_WIDTH_MIN = 1.5;  // thinnest tracking line, CSS px
+const float TRACKING_WIDTH_MAX = 16.0; // thickest tracking line, CSS px
 const float VIGNETTE_MIX      = 0.45; // brown at the circle's edge
 const float GLITCH_SHIFT      = 0.22; // farthest a band slides, share of the width
 const float GLITCH_THICK_CSS  = 26.0; // height of the thick torn bands, CSS px
@@ -67,12 +71,17 @@ float rollingBar(float y, float period, float offset, float dir, float width) {
   return exp(-(dist * dist) / (width * width));
 }
 
-// One thick tracking line, like a worn tape: it drifts up and down at random,
-// changes thickness, and breaks into noisy segments along its length.
+// One tracking line, like a worn tape: it drifts slowly up and down at random,
+// changes thickness, and breaks into noisy segments along its length. seed
+// picks its path, its speed and how thick it is, from hairline to wide.
 // x and y are in device px. Returns 0..1 coverage.
-float trackingLine(float x, float y, float seed, float speed) {
+float trackingLine(float x, float y, float seed) {
+  float speed = mix(TRACKING_SPEED_MIN, TRACKING_SPEED_MAX, hash12(vec2(seed, 3.7)));
   float lineY = mix(0.05, 0.95, smoothNoise(uTime * speed, seed)) * uRes.y;
-  float thickness = mix(3.0, 9.0, smoothNoise(uTime * 1.3, seed + 7.0)) * uDpr;
+  // Each line gets its own base width, squared so thin lines are more common.
+  float base = hash12(vec2(seed, 9.1));
+  float baseCss = mix(TRACKING_WIDTH_MIN, TRACKING_WIDTH_MAX, base * base);
+  float thickness = baseCss * mix(0.6, 1.4, smoothNoise(uTime * 0.6, seed + 7.0)) * uDpr;
   float dist = abs(y - lineY);
   float coverage = 1.0 - smoothstep(thickness * 0.5, thickness * 0.5 + uDpr, dist);
   // Broken along x into 14 CSS px segments, re-rolled about 20 times a second.
@@ -142,11 +151,13 @@ void main() {
     float grain = hash12(floor(frag / cell) + uSeed);
     col += (grain - 0.5) * GRAIN_STRENGTH;
 
-    // Three tracking lines, each wandering on its own random path. Where one
-    // passes, the picture is washed out and noisy, like damaged tape.
-    float track = max(max(trackingLine(frag.x, shiftedY, 1.0, 0.45),
-                          trackingLine(frag.x, shiftedY, 2.0, 0.60)),
-                          trackingLine(frag.x, shiftedY, 3.0, 0.35));
+    // Six tracking lines, each wandering on its own random path at its own
+    // speed and width. Where one passes, the picture is washed out and noisy,
+    // like damaged tape.
+    float track = 0.0;
+    for (int i = 1; i <= 6; i++) {
+      track = max(track, trackingLine(frag.x, shiftedY, float(i)));
+    }
     vec3 streak = TRACKING_COLOR * (0.6 + 0.4 * grain);
     col = mix(col, streak, track * TRACKING_MIX);
 
