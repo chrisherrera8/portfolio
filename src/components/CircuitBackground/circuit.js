@@ -10,7 +10,7 @@ const LINE = [200, 200, 200]; // light grey lines and dots
 const GLOW = [255, 255, 255]; // white glows and sparks
 const CORE = [255, 255, 255]; // white centers of glows and spark trails
 
-const TRAIL_S = 6.92; // how long a spark's trail lingers, in seconds
+const TRAIL_S = 2.92; // how long a spark's trail lingers, in seconds
 const FLASH_S = 0.7; // how long a corner flashes after a spark passes it
 const SPEED = [170, 320]; // spark speed range, px per second
 const HOPS = [5, 16]; // corners a spark passes before it fades out
@@ -225,8 +225,8 @@ export function stepSparks(sparks, network, time, dt) {
 }
 
 // Each spark as a fading streak with a bright head, plus the corner flashes.
-// Drawn additively so overlapping light adds up. Dimmer in the faint middle
-// so it doesn't distract from the text.
+// Drawn additively so overlapping light adds up. Dimmer and thinner in the
+// faint middle, matching the grid, so it doesn't distract from the text.
 export function drawSparks(ctx, sparks, time) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
@@ -234,7 +234,7 @@ export function drawSparks(ctx, sparks, time) {
 
   for (const f of sparks.flashes) {
     const fade = 1 - (time - f.start) / FLASH_S;
-    glowAt(ctx, f.x, f.y, 30, GLOW, 0.4 * fade * Math.max(0.3, f.level));
+    glowAt(ctx, f.x, f.y, 10 + 20 * f.level, GLOW, 0.4 * fade * f.level);
   }
 
   for (const s of sparks.list) {
@@ -244,21 +244,23 @@ export function drawSparks(ctx, sparks, time) {
       const p = trail[i - 1];
       const q = trail[i];
       const fade = Math.max(0, 1 - (time - q.time) / TRAIL_S);
-      const strength = fade * Math.max(0.25, q.level);
+      // Fades and thins with the network, so toward the middle the streak
+      // dims and narrows just as the grid lines do.
+      const strength = fade * q.level;
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
       ctx.lineTo(q.x, q.y);
       ctx.strokeStyle = rgba(GLOW, 0.22 * strength);
-      ctx.lineWidth = 7;
+      ctx.lineWidth = 1.5 + 5.5 * q.level;
       ctx.stroke();
       ctx.strokeStyle = rgba(CORE, 0.9 * strength);
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 0.5 + 1.3 * q.level;
       ctx.stroke();
     }
     const head = trail[trail.length - 1];
-    const level = Math.max(0.3, head.level);
-    glowAt(ctx, head.x, head.y, 18, GLOW, 0.6 * level);
-    glowAt(ctx, head.x, head.y, 4, [255, 255, 255], 0.9 * level);
+    const level = head.level;
+    glowAt(ctx, head.x, head.y, 6 + 12 * level, GLOW, 0.6 * level);
+    glowAt(ctx, head.x, head.y, 1.5 + 2.5 * level, [255, 255, 255], 0.9 * level);
   }
 
   ctx.restore();
