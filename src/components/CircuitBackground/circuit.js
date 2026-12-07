@@ -9,11 +9,11 @@ const BACKGROUND = '#030f1c';
 const LINE = [30, 144, 255]; // blue lines and dots
 const GLOW = [34, 211, 238]; // cyan glows and sparks
 
-const TRAIL_S = 0.32; // how long a spark's trail lingers, in seconds
+const TRAIL_S = 6.92; // how long a spark's trail lingers, in seconds
 const FLASH_S = 0.7; // how long a corner flashes after a spark passes it
 const SPEED = [170, 320]; // spark speed range, px per second
 const HOPS = [5, 16]; // corners a spark passes before it fades out
-const RESPAWN_S = [0.2, 1.8]; // pause before a spent spark starts again
+const RESPAWN_S = [0.2, 1.0]; // pause before a spent spark starts again
 
 const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`;
 const between = ([lo, hi]) => lo + Math.random() * (hi - lo);
