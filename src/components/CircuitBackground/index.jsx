@@ -9,7 +9,7 @@ import { buildNetwork, createSparks, drawGlows, drawSparks, drawStatic, stepSpar
 // nothing moves. The browser pauses the frame loop in background tabs.
 
 // Hexagon size for the screen width: smaller cells on narrow screens.
-const radiusFor = (width) => Math.min(72, Math.max(46, width / 22));
+const radiusFor = (width) => Math.min(115, Math.max(70, width / 14));
 
 const CircuitBackground = () => {
   const canvasRef = useRef(null);
