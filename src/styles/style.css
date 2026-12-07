@@ -115,6 +115,11 @@ header.section {
 
 /* Controls */
 .controls {
+    /* Button size and spacing; the rail below is positioned from these.
+       Both scale with the screen's shorter side (vmin), so the column shrinks
+       on phones and short landscape screens but stays capped on desktops. */
+    --control-size: clamp(33px, 6.75vmin, 51px);
+    --control-gap: clamp(0.5rem, 2.8vmin, 1.6rem);
     position: fixed;
     z-index: 10;
     top: 50%;
@@ -126,9 +131,41 @@ header.section {
     align-items: center;
 }
 
+/* A thin rail joining the buttons, like a trace on the circuit backdrop.
+   It runs from the centre of the first button to the centre of the last. */
+.controls::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--control-gap) + var(--control-size) / 2);
+    bottom: calc(var(--control-gap) + var(--control-size) / 2);
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05),
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0.05)
+    );
+    pointer-events: none;
+}
+
 .controls .active-btn {
     background-color: var(--color-secondary) !important;
-    transition: var(--main-transition);
+    border-color: var(--color-secondary) !important;
+    /* Amber glow that slowly pulses so the current section stands out. */
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+    animation: control-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes control-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 10px 0 rgba(245, 158, 11, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 22px 6px rgba(245, 158, 11, 0.7);
+    }
 }
 
 .controls .active-btn i {
@@ -136,23 +173,61 @@ header.section {
 }
 
 .control {
-    padding: 0.8rem;
     cursor: pointer;
-    background-color: var(--color-grey4);
-    width: 45px;
-    height: 45px;
-    border-radius: 90%;
+    /* Frosted glass: see-through, but blurs the circuit lines behind it. */
+    background-color: rgba(36, 55, 75, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: var(--control-size);
+    height: var(--control-size);
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 0.9rem 0;
+    margin: var(--control-gap) 0;
+    /* Sit above the rail. */
+    position: relative;
+    z-index: 1;
     box-shadow: var(--box-shadow1);
+    transition: var(--main-transition);
+}
+
+.control:hover,
+.control:focus-visible {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+    transform: scale(1.08);
 }
 
 .control i {
-    font-size: 1.2rem;
-    color: var(--color-grey2);
+    /* Icon keeps the same proportion as the button at every size. */
+    font-size: calc(var(--control-size) * 0.42);
+    color: var(--color-grey1);
     pointer-events: none;
+    transition: var(--main-transition);
+}
+
+.control:hover i,
+.control:focus-visible i {
+    color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .control,
+    .control i {
+        transition: none;
+    }
+
+    .control:hover,
+    .control:focus-visible {
+        transform: none;
+    }
+
+    .controls .active-btn {
+        animation: none;
+    }
 }
 
 /* Header content */
