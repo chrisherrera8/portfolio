@@ -30,11 +30,12 @@ const About = () => {
       </div>
       <div className="about-container">
         <div className="left-about">
-          <h4>Info about me</h4>
           <p>
-            Hey there! My name is Christian, a software developer based in Los Angeles, CA.
-            I've been working on software projects since 2017 when I started taking classes in college. I graduated in 2020 and currently
-            I work for an insurance company where I use Django as my web framework to maintain an internal tool app for my team.
+            I started interning at Vance & Hines in 2019 providing support for their customer support data analytics and reporting.
+            My first job out of college was at Mercury Insurance working on their internal dashboards and their rule based system for their underwriting teams.
+            Then moved onto consultancy for 3 years at Enfuse where I worked on a variety of projects ranging from internal dashboards, 
+            recommendation systems and AI applications. 
+            I consider myself a full stack developer experienced on cloud and on-premise environments. 
           </p>
           <p>Welcome to my page!</p>
         </div>

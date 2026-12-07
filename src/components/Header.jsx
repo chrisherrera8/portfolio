@@ -22,9 +22,10 @@ const Header = () => {
             ]}
           />
           <p>
-            I'm passionate about tech and all of its different areas where it's making an impact
-            for anyone, this is some of the work I've been part of in the past few years, I hope to add more
-            as I work on personal projects in the future :)
+            Im a software developer based in Los Angeles, CA. I have over 4 years of professional experience 
+            building web applications, data pipelines, and kubernetes. Ive owned greenfield projects and have experience 
+            maintaining legacy codebases. Ranging from internal dashboards, recommendation systems and AI applications. 
+            I have a passion for learning and building new things, and I am always looking for new challenges to tackle.
           </p>
           <div className="btn-container">
             <a href={resume} download className="main-btn">
