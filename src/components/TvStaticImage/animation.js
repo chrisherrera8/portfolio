@@ -9,7 +9,7 @@
 // While it shows, a short glitch now and then tears the photo into
 // horizontal bands that slide sideways by different distances.
 
-const FADE_IN_MS = 300;
+const FADE_IN_MS = 600;
 const LEAVE_MS = 400; // flicker on and off for this long after the pointer leaves
 const LEAVE_FLICKER_MS = 50; // each on/off step of that flicker
 const JUMP_EVERY_MS = [350, 700]; // random gap between twitches

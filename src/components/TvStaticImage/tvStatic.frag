@@ -1,7 +1,8 @@
 // Draws the photo in a circle and, as uStrength goes from 0 to 1, layers the
 // old-footage look on top: sepia, rolling bars, scanlines, grain, tracking
-// lines and a vignette. During a glitch (uGlitch > 0) the photo is also torn
-// into horizontal bands that slide sideways. Each layer is one short block in main() below.
+// lines, a brown wash and edges that fade into the page. During a
+// glitch (uGlitch > 0) the photo is also torn into horizontal bands that
+// slide sideways. Each layer is one short block in main() below.
 
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -34,7 +35,8 @@ const float TRACKING_SPEED_MIN = 0.08; // slowest a tracking line wanders
 const float TRACKING_SPEED_MAX = 0.25; // fastest a tracking line wanders
 const float TRACKING_WIDTH_MIN = 1.5;  // thinnest tracking line, CSS px
 const float TRACKING_WIDTH_MAX = 16.0; // thickest tracking line, CSS px
-const float VIGNETTE_MIX      = 0.45; // brown at the circle's edge
+const float VIGNETTE_MIX      = 0.45; // how much brown covers the whole circle
+const float EDGE_FADE_START   = 0.5;  // share of the radius where the edge starts fading out
 const float GLITCH_SHIFT      = 0.22; // farthest a band slides, share of the width
 const float GLITCH_THICK_CSS  = 26.0; // height of the thick torn bands, CSS px
 const float GLITCH_THIN_CSS   = 4.0;  // height of the thin slices, CSS px
@@ -161,11 +163,14 @@ void main() {
     vec3 streak = TRACKING_COLOR * (0.6 + 0.4 * grain);
     col = mix(col, streak, track * TRACKING_MIX);
 
-    // Pale brown vignette that follows the circle.
-    float vignette = smoothstep(0.45, 1.0, distFromCenter);
-    col = mix(col, VIGNETTE_COLOR, vignette * VIGNETTE_MIX);
+    // Pale brown wash, even across the whole circle.
+    col = mix(col, VIGNETTE_COLOR, VIGNETTE_MIX);
 
     col = mix(plain, clamp(col, 0.0, 1.0), uStrength);
+
+    // Edges fade to transparent, so the page background shows through.
+    float edgeFade = smoothstep(EDGE_FADE_START, 1.0, distFromCenter);
+    alpha *= 1.0 - edgeFade * uStrength;
   }
 
   // Premultiplied alpha.

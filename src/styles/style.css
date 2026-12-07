@@ -198,6 +198,12 @@ section {
     opacity: 0;
 }
 
+/* Once the canvas draws, drop the black behind it (the shader already paints
+   it into the photo) so the faded edges show the page background. */
+.left-header .tv-static.is-ready {
+    background-color: transparent;
+}
+
 .right-header {
     display: flex;
     flex-direction: column;
