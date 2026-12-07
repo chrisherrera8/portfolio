@@ -43,7 +43,7 @@ const Contact = () => {
               </a>
             </div>
             <div className="contact-icon">
-              <a href="https://github.com/chris88herr" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <a href="https://github.com/chrisherrera8" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i className="fab fa-github"></i>
               </a>
             </div>

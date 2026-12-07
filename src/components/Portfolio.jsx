@@ -75,7 +75,7 @@ const Portfolio = () => {
       title: 'Spotily',
       description:
         'A Spotify web player with synced lyrics display to use as karaoke. Built with React, Spring Boot, PostgreSQL and the Spotify API. Fetches lyrics using LRCLIB API and stores them for future use.',
-      github: 'https://github.com/chris88herr/spotily-front-end',
+      github: 'https://github.com/chrisherrera8/spotily',
       link: 'https://spotily.chris88herrera.workers.dev',
     },
     // {
