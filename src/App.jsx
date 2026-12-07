@@ -4,6 +4,7 @@ import About from './components/About';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Controls from './components/Controls';
+import CircuitBackground from './components/CircuitBackground';
 import useActiveSection from './hooks/useActiveSection';
 import useRevealOnScroll from './hooks/useRevealOnScroll';
 import { SECTIONS } from './sections';
@@ -15,6 +16,7 @@ function App() {
 
   return (
     <div className="main-content">
+      <CircuitBackground />
       <Header />
       <About />
       <Portfolio />

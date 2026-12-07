@@ -1,6 +1,6 @@
 // Draws the photo in a circle and, as uStrength goes from 0 to 1, layers the
-// old-footage look on top: sepia, rolling bars, scanlines, grain, tracking
-// lines, a brown wash and edges that fade into the page. During a
+// old-footage look on top: rolling bars, scanlines, grain, tracking lines,
+// a black wash matching the page and edges that fade into the page. During a
 // glitch (uGlitch > 0) the photo is also torn into horizontal bands that
 // slide sideways. Each layer is one short block in main() below.
 
@@ -23,7 +23,7 @@ uniform float uGlitch;      // 0 = no glitch, 1 = bands slide their full distanc
 uniform float uGlitchSeed;  // new every glitch step: where the bands are cut
 
 // How strong each layer is at full effect. Tune the look here.
-const float SEPIA_MIX         = 0.45; // share of sepia over the gray photo
+const float TINT_MIX          = 0.45; // share of TINT over the gray photo (white = no tint)
 const float BAR_BRIGHTNESS    = 0.07; // added at the center of a rolling bar
 const float SCANLINE_MIN      = 0.10; // scanline darkness, lightest frame
 const float SCANLINE_MAX      = 0.22; // scanline darkness, darkest frame
@@ -35,7 +35,7 @@ const float TRACKING_SPEED_MIN = 0.08; // slowest a tracking line wanders
 const float TRACKING_SPEED_MAX = 0.25; // fastest a tracking line wanders
 const float TRACKING_WIDTH_MIN = 1.5;  // thinnest tracking line, CSS px
 const float TRACKING_WIDTH_MAX = 16.0; // thickest tracking line, CSS px
-const float VIGNETTE_MIX      = 0.45; // how much brown covers the whole circle
+const float VIGNETTE_MIX      = 0.45; // how much black covers the whole circle
 const float EDGE_FADE_START   = 0.8;  // share of the radius where the edge starts fading out
 const float GLITCH_SHIFT      = 0.22; // farthest a band slides, share of the width
 const float GLITCH_THICK_CSS  = 26.0; // height of the thick torn bands, CSS px
@@ -44,9 +44,9 @@ const float GLITCH_THICK_ODDS = 0.5;  // share of thick bands that slide
 const float GLITCH_THIN_ODDS  = 0.15; // share of thin slices that slide
 
 const vec3 GRAY_WEIGHTS   = vec3(0.2126, 0.7152, 0.0722); // same as CSS grayscale()
-const vec3 SEPIA_TINT     = vec3(1.351, 1.203, 0.937);
-const vec3 TRACKING_COLOR = vec3(0.80, 0.74, 0.64);
-const vec3 VIGNETTE_COLOR = vec3(0.62, 0.50, 0.37);
+const vec3 TINT           = vec3(1.0);  // neutral: the photo stays black and white
+const vec3 TRACKING_COLOR = vec3(0.80); // pale grey
+const vec3 VIGNETTE_COLOR = vec3(0.0);  // black, like the circuit backdrop
 
 // Hash without sine (Dave Hoskins), stable across GPUs. Returns 0..1.
 float hash12(vec2 p) {
@@ -132,9 +132,9 @@ void main() {
 
   vec3 col = plain;
   if (uStrength > 0.0) {
-    // Sepia.
+    // Tint (none while TINT is white).
     float gray = dot(plain, GRAY_WEIGHTS);
-    col = mix(col, min(gray * SEPIA_TINT, 1.0), SEPIA_MIX);
+    col = mix(col, min(gray * TINT, 1.0), TINT_MIX);
 
     // Three rolling bars, each with its own period (s), offset, direction
     // and width.
@@ -163,7 +163,7 @@ void main() {
     vec3 streak = TRACKING_COLOR * (0.6 + 0.4 * grain);
     col = mix(col, streak, track * TRACKING_MIX);
 
-    // Pale brown wash, even across the whole circle.
+    // Black wash, even across the whole circle, so the photo sinks into the page.
     col = mix(col, VIGNETTE_COLOR, VIGNETTE_MIX);
 
     col = mix(plain, clamp(col, 0.0, 1.0), uStrength);

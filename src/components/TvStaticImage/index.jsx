@@ -6,8 +6,8 @@ import { createEffectState, enter, glitchAt, jumpAt, leave, strengthAt } from '.
 // Shows a photo that, on hover, looks like old recorded footage: grain,
 // flickering scanlines, a 1 px twitch now and then, rolling bars, tracking
 // lines, a glitch that slides bands of the photo sideways every few seconds,
-// a light sepia tint, a pale brown wash and edges that fade into the page
-// background. The photo stays clear underneath; nothing resizes.
+// a black wash matching the page and edges that fade into
+// the page background. The photo stays clear underneath; nothing resizes.
 //
 // Files in this folder:
 //   index.jsx      this component: setup, pointer events, the frame loop
