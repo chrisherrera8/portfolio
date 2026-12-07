@@ -5,9 +5,10 @@
 // and flashing it as they pass. No React here; index.jsx owns the canvas
 // and calls these.
 
-const BACKGROUND = '#030f1c';
-const LINE = [30, 144, 255]; // blue lines and dots
-const GLOW = [34, 211, 238]; // cyan glows and sparks
+const BACKGROUND = '#000000';
+const LINE = [200, 200, 200]; // light grey lines and dots
+const GLOW = [255, 255, 255]; // white glows and sparks
+const CORE = [255, 255, 255]; // white centers of glows and spark trails
 
 const TRAIL_S = 6.92; // how long a spark's trail lingers, in seconds
 const FLASH_S = 0.7; // how long a corner flashes after a spark passes it
@@ -146,7 +147,7 @@ export function drawGlows(ctx, network, time) {
       ctx.stroke();
     }
     glowAt(ctx, v.x, v.y, 46, GLOW, 0.3 * pulse);
-    glowAt(ctx, v.x, v.y, 7, [220, 250, 255], 0.9 * pulse);
+    glowAt(ctx, v.x, v.y, 7, CORE, 0.9 * pulse);
   }
 }
 
@@ -250,7 +251,7 @@ export function drawSparks(ctx, sparks, time) {
       ctx.strokeStyle = rgba(GLOW, 0.22 * strength);
       ctx.lineWidth = 7;
       ctx.stroke();
-      ctx.strokeStyle = rgba([200, 245, 255], 0.9 * strength);
+      ctx.strokeStyle = rgba(CORE, 0.9 * strength);
       ctx.lineWidth = 1.8;
       ctx.stroke();
     }
