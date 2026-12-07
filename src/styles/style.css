@@ -153,19 +153,6 @@ header.section {
 .controls .active-btn {
     background-color: var(--color-secondary) !important;
     border-color: var(--color-secondary) !important;
-    /* Amber glow that slowly pulses so the current section stands out. */
-    box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
-    animation: control-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes control-pulse {
-    0%,
-    100% {
-        box-shadow: 0 0 10px 0 rgba(245, 158, 11, 0.45);
-    }
-    50% {
-        box-shadow: 0 0 22px 6px rgba(245, 158, 11, 0.7);
-    }
 }
 
 .controls .active-btn i {
@@ -223,10 +210,6 @@ header.section {
     .control:hover,
     .control:focus-visible {
         transform: none;
-    }
-
-    .controls .active-btn {
-        animation: none;
     }
 }
 
