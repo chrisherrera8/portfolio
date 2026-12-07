@@ -1,14 +1,14 @@
-// The circuit backdrop: a honeycomb of thin blue lines with a dot at every
+// The circuit backdrop: a honeycomb of thin grey lines with a dot at every
 // corner, bright toward the left and right of the screen and fading out in
-// the middle where the text sits. A few corners glow cyan and pulse slowly,
+// the middle where the text sits. A few corners glow orange and pulse slowly,
 // and sparks of "electricity" run along the lines, turning at each corner
 // and flashing it as they pass. No React here; index.jsx owns the canvas
 // and calls these.
 
 const BACKGROUND = '#000000';
 const LINE = [200, 200, 200]; // light grey lines and dots
-const GLOW = [255, 255, 255]; // white glows and sparks
-const CORE = [255, 255, 255]; // white centers of glows and spark trails
+const GLOW = [245, 158, 11]; // orange glows and sparks: the site's --color-secondary, #f59e0b
+const CORE = [255, 214, 150]; // pale orange centers of glows and spark trails
 
 const TRAIL_S = 2.92; // how long a spark's trail lingers, in seconds
 const FLASH_S = 0.7; // how long a corner flashes after a spark passes it
@@ -176,7 +176,7 @@ function newSpark(vertices, time) {
 }
 
 export function createSparks(network, width, time) {
-  const count = Math.max(5, Math.min(16, Math.round(width / 110)));
+  const count = Math.max(3, Math.min(8, Math.round(width / 220)));
   return { list: Array.from({ length: count }, () => newSpark(network.vertices, time)), flashes: [] };
 }
 
