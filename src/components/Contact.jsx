@@ -1,5 +1,6 @@
 import React from 'react';
 import TypedTitle from './TypedTitle';
+import { EMAIL, PHONE, LINKEDIN, GITHUB } from '../contacts';
 
 const ContactItem = ({ icon, label, value, href }) => (
   <div className="contact-item">
@@ -26,24 +27,24 @@ const Contact = () => {
             <ContactItem
               icon="fas fa-envelope-open"
               label="Email"
-              value="chris88herrera@gmail.com"
-              href="mailto:chris88herrera@gmail.com"
+              value={EMAIL.value}
+              href={EMAIL.href}
             />
             <ContactItem
               icon="fas fa-phone"
               label="Phone"
-              value="(818) 818 - 2279"
-              href="tel:+18188182279"
+              value={PHONE.value}
+              href={PHONE.href}
             />
           </div>
           <div className="contact-icons">
             <div className="contact-icon">
-              <a href="https://www.linkedin.com/in/chrisherrera10/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a href={LINKEDIN.href} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i className="fab fa-linkedin"></i>
               </a>
             </div>
             <div className="contact-icon">
-              <a href="https://github.com/chrisherrera8" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <a href={GITHUB.href} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i className="fab fa-github"></i>
               </a>
             </div>

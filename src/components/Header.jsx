@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import TypedTitle from './TypedTitle';
 import TvStaticImage from './TvStaticImage';
-import resume from './static_files/Resume.pdf';
+import CvModal from './CvModal';
 import meImage from './img/me.png';
 
 const Header = () => {
+  const [cvOpen, setCvOpen] = useState(false);
+
   return (
     <header className="section sec1 header" id="home">
       <div className="header-content">
@@ -28,13 +30,14 @@ const Header = () => {
             I have a passion for learning and building new things, and I am always looking for new challenges to tackle.
           </p>
           <div className="btn-container">
-            <a href={resume} download className="main-btn">
-              <span className="btn-text">Download Resume</span>
-              <span className="btn-icon"><i className="fas fa-download"></i></span>
-            </a>
+            <button type="button" className="main-btn" aria-haspopup="dialog" onClick={() => setCvOpen(true)}>
+              <span className="btn-text">View CV</span>
+              <span className="btn-icon"><i className="fas fa-file-alt"></i></span>
+            </button>
           </div>
         </div>
       </div>
+      <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </header>
   );
 };

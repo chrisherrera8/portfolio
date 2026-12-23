@@ -941,3 +941,164 @@ a.icon:hover i {
         grid-template-columns: 1fr;
     }
 }
+
+/* CV overlay (components/CvModal.jsx) */
+button.main-btn {
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+/* The page behind stays put while the CV is open. */
+html:has(.cv-modal[open]) {
+    overflow: hidden;
+}
+
+.cv-modal {
+    margin: auto;
+    width: min(850px, calc(100vw - 2rem));
+    max-width: none;
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    border: none;
+    border-radius: var(--br-sm-2);
+    overflow: hidden;
+    background-color: var(--color-white);
+    color: #22272e;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.cv-modal::backdrop {
+    background-color: rgba(3, 15, 28, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.cv-modal[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Stays above the page while it scrolls. */
+.cv-toolbar {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .75rem 1.25rem;
+    background-color: var(--color-primary);
+}
+
+.cv-download,
+.cv-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border: 1px solid var(--color-secondary);
+    background: none;
+    color: var(--color-white);
+    font-size: .95rem;
+    cursor: pointer;
+    transition: var(--main-transition);
+}
+
+.cv-download {
+    gap: .6rem;
+    padding: 0 1.25rem;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.cv-close {
+    width: 40px;
+    border-radius: 50%;
+}
+
+.cv-download:hover,
+.cv-download:focus-visible,
+.cv-close:hover,
+.cv-close:focus-visible {
+    background-color: var(--color-secondary);
+    color: var(--color-grey6);
+}
+
+.cv-download:focus-visible,
+.cv-close:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 2px;
+}
+
+.cv-page {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2.5rem 4rem 3.5rem;
+    font-size: .95rem;
+    line-height: 1.65;
+    outline: none;
+}
+
+.cv-name,
+.cv-page h3,
+.cv-page h4 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.cv-name {
+    font-size: 2.2rem;
+}
+
+.cv-page h3 {
+    font-size: 1.45rem;
+    margin: 2rem 0 .6rem;
+}
+
+.cv-page h4 {
+    font-size: 1.15rem;
+}
+
+.cv-page h5 {
+    font-size: .95rem;
+    margin-top: .6rem;
+}
+
+.cv-job + .cv-job {
+    margin-top: 1.6rem;
+}
+
+.cv-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1.2rem;
+    margin: .3rem 0 .8rem;
+}
+
+.cv-contacts a {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cv-page ul {
+    padding-left: 1.3rem;
+    margin: .3rem 0;
+}
+
+.cv-page li {
+    list-style: disc;
+    margin: .2rem 0;
+}
+
+.cv-stack {
+    font-style: italic;
+    margin-top: .4rem;
+}
+
+@media screen and (max-width: 600px) {
+    .cv-page {
+        padding: 2rem 1.4rem;
+    }
+}
