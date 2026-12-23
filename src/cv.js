@@ -12,7 +12,7 @@ export const CV = {
       'Building Proofpay, a PayPal hackathon web app that releases payment for a home-service job only after vision models review photos proving the work was done.',
       'Certified Kubernetes Administrator (CKA) exam: in progress.',
     ],
-    stack: 'React, Spring Boot, FastAPI, PostgreSQL',
+    stack: 'React, Spring Boot, FastAPI, PostgreSQL, Render, Cloudflare Workers',
   },
   // `projects` groups a job's bullets; a group with no `name` has no subheading.
   experience: [
@@ -56,7 +56,7 @@ export const CV = {
           ],
         },
       ],
-      stack: 'Python, FastAPI, React, Airflow, Postgres, Oracle, Kafka, Kubernetes, Ansible, Azure',
+      stack: 'Python, FastAPI, React, Airflow, Postgres, Oracle, Kafka, Kubernetes, Ansible, Azure, Claude',
     },
     {
       title: 'Software Developer',
@@ -71,7 +71,7 @@ export const CV = {
           ],
         },
       ],
-      stack: 'Python, Django, Jenkins',
+      stack: 'Java, Python, Django, Jenkins',
     },
     {
       title: 'Software Engineer Intern',
