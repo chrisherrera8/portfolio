@@ -79,7 +79,7 @@ export const CV = {
     { group: 'Others', items: 'Kafka, Redis, Postgres, Oracle, OAuth 2.0, Hugging Face, OpenAI, NVIDIA ACE' },
   ],
   education: {
-    degree: 'Bachelors of Science in Computer Science',
+    degree: 'Bachelor of Science in Computer Science',
     details: 'California State University, Long Beach · May 2020',
   },
 };
