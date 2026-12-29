@@ -52,37 +52,33 @@ const CvModal = ({ open, onClose }) => {
             </a>
           ))}
         </p>
-        <p>{CV.summary}</p>
 
-        <h3>Professional Experience</h3>
+        <h3>Projects &amp; Professional Development</h3>
+        <p className="cv-stack">{CV.personalProjects.stack}</p>
+        <Bullets items={CV.personalProjects.bullets} />
+
+        <h3>Work Experience</h3>
         {CV.experience.map((job) => (
           <div key={job.company} className="cv-job">
             <h4>{job.title}</h4>
             <p><strong>{job.company}</strong> · {job.dates}</p>
+            <p className="cv-stack">{job.stack}</p>
             {job.projects.map((project, i) => (
               <React.Fragment key={project.name ?? i}>
                 {project.name && <h5>{project.name}</h5>}
                 <Bullets items={project.bullets} />
               </React.Fragment>
             ))}
-            <p className="cv-stack">{job.stack}</p>
           </div>
         ))}
 
-        <h3>Projects &amp; Professional Development</h3>
-        <Bullets items={CV.personalProjects.bullets} />
-        <p className="cv-stack">{CV.personalProjects.stack}</p>
+        <h3>Technical Skills</h3>
+        {CV.technicalSkills.map(({ group, items }) => (
+          <p key={group}><strong>{group}:</strong> {items}</p>
+        ))}
 
         <h3>Education</h3>
         <p><strong>{CV.education.degree}</strong> · {CV.education.details}</p>
-
-        <h3>Core Skills</h3>
-        <Bullets items={CV.coreSkills} />
-
-        <h3>Technology</h3>
-        {CV.technology.map(({ group, items }) => (
-          <p key={group}><strong>{group}:</strong> {items}</p>
-        ))}
       </div>
     </dialog>,
     document.body

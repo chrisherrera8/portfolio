@@ -1,108 +1,85 @@
 import { EMAIL, PHONE, LINKEDIN, GITHUB } from './contacts';
 
 // CV content shown in the overlay (components/CvModal.jsx). Edit text here.
+// Keep it in step with the resume PDF (components/static_files/Resume.pdf).
 export const CV = {
   name: 'Christian Herrera',
   contacts: [EMAIL, PHONE, LINKEDIN, GITHUB],
-  summary:
-    'Full-stack and backend engineer working mainly in Python and React. I build data platforms, internal tools and the Kubernetes environments they run on. Recent work covers Air Force test data, retail operations and AI assistants.',
   personalProjects: {
-    bullets: [
-      'Building Spotily, a Spotify web player that shows lyrics as you listen, with LRCLIB lookup and database caching.',
-      'Building Proofpay, a PayPal hackathon web app that releases payment for a home-service job only after vision models review photos proving the work was done.',
-      'Certified Kubernetes Administrator (CKA) exam: in progress.',
-    ],
     stack: 'React, Spring Boot, FastAPI, PostgreSQL, Render, Cloudflare Workers',
+    bullets: [
+      'Building Spotily, a Spotify web player that displays synced lyrics as users listen, using the LRCLIB API and database caching.',
+      'Building Proofpay - a PayPal hackathon web app - releases payment for a home-service job only after proof that the work was done through photos reviewed by vision models.',
+      'Certified Kubernetes Administrator (CKA) exam - In progress',
+    ],
   },
   // `projects` groups a job's bullets; a group with no `name` has no subheading.
   experience: [
     {
       title: 'Software Engineer',
       company: 'Enfuse',
-      dates: 'Jul 2022 - Jul 2025',
+      dates: 'July 2022 - July 2025',
+      stack: 'React, FastAPI, Postgres, Airflow, Keycloak, Kafka, Hugging Face, RAG, Kubernetes, Ansible, Azure, Claude',
       projects: [
         {
-          name: 'Air Force test data platform',
+          name: 'AI Services',
           bullets: [
-            'Designed and built centralized storage for test data from 3 Air Force facilities, loading about 100TB per month into Postgres with Airflow.',
-            'Built a React dashboard and FastAPI backend where 200+ test engineers search, visualize and annotate results.',
-            'Implemented OAuth 2.0 sign-in with Keycloak and role-based data access.',
-            'Containerized the applications and deployed Kubernetes clusters with Ansible.',
-            'Migrated the database from Postgres to Oracle and supported STIG assessments.',
+            "Built a graph RAG assistant in Canvas that answered nursing students' questions about their program, including the ingestion endpoint professors used to add knowledge base content.",
+            "Built an evaluation harness for the nursing program's AI avatar that measured answer accuracy, using an LLM judge to score each response against validated answers.",
+            'Integrated OpenAI and ElevenLabs into the assistant’s existing conversation flow to generate responses, and generate audio to support AI avatars for different clients.',
+            'Fine-tuned Hugging Face vision models to classify shopper demographics, reaching 86–88% accuracy from about 800 in-store camera images expanded with synthetic data.',
+            'Designed and implemented a computer vision pipeline that processed live in-store camera feeds with in house trained models into real-time product recommendations for a retail store.',
           ],
         },
         {
-          name: 'AI assistant environments',
+          name: 'Air Force Test Data Storage Platform',
           bullets: [
-            'Migrated NVIDIA ACE from Azure to bare metal and ran Kubernetes for multiple clients.',
-            'Integrated OpenAI for LLM responses and built custom React apps for clients.',
-            'Owned and maintained a custom AI assistant in Canvas for a nursing program, guiding students through coursework within faculty-set guidelines.',
-          ],
-        },
-        {
-          name: 'Retail and computer vision',
-          bullets: [
-            'Built a vision pipeline that recommends products from retail entrance camera feeds.',
-            'Moved applications from local Docker to Azure and integrated Azure authentication.',
-            'Helped design stock and sales dashboards; built a real-time inventory demo.',
-            'Created GitHub Actions pipelines to build and store application images.',
-          ],
-        },
-        {
-          name: 'Backstage plugins',
-          bullets: [
-            'Developed an open source React plugin that monitors Azure Spring Apps clusters.',
-            'Developed a React plugin that helps teams set up private ChatGPT playgrounds.',
+            'Built the platform’s dashboard where 200+ test engineers search, visualize, and annotate test results.',
+            "Built the FastAPI service behind the dashboard, with endpoints for searching test data, loading results for visualization, and saving engineers' annotations.",
+            'Designed and built centralized storage for test data pipelines from 3 Air Force facilities; scheduled pipelines picked up incoming test files, processed them, and loaded them into the database — about 100TB per month.',
+            'Implemented the platform’s authentication flow and defined RBAC access policies that scoped engineers across facilities to their authorized test data.',
+            'Containerized the platform’s applications and owned cluster provisioning, including the runbooks that let the platform be installed in air-gapped Air Force environments.',
           ],
         },
       ],
-      stack: 'Python, FastAPI, React, Airflow, Postgres, Oracle, Kafka, Kubernetes, Ansible, Azure, Claude',
     },
     {
       title: 'Software Developer',
       company: 'Mercury Insurance',
-      dates: 'Jun 2021 - Jul 2022',
+      dates: 'June 2021 - July 2022',
+      stack: 'Java, Python, Django, Jenkins',
       projects: [
         {
           bullets: [
-            'Enhanced a Django dashboard comparing underwriting policy changes with production.',
-            'Helped maintain and extend an integration system that assesses risk in new applicants.',
-            'Shipped underwriting policy changes across 5 lines of business, moving code through CI and helping UAT resolve issues before release.',
+            'Maintained and extended a release-analysis dashboard that ran production data against new underwriting rules to forecast business impact.',
+            'Implemented business-requested underwriting policy changes across 5 lines of business and shipped them to production, partnering with UAT and business analysts to resolve discrepancies before release.',
           ],
         },
       ],
-      stack: 'Java, Python, Django, Jenkins',
     },
     {
-      title: 'Software Engineer Intern',
+      title: 'Intern Software Engineer',
       company: 'Vance and Hines',
-      dates: 'Jun 2019 - Nov 2019',
+      dates: 'June 2019 - November 2019',
+      stack: 'Python, Django, Bluetooth Low Energy (BLE)',
       projects: [
         {
           bullets: [
-            'Helped 100+ customers restore stable tuning configurations after data corruption.',
-            'Analyzed 1,000+ user configurations with batch jobs to inform future releases.',
-            'Integrated Bluetooth Low Energy for next-generation devices, improving stability.',
+            'Validated data transmission across system components to identify and report bugs.',
+            'Enhanced internal testing tools with GUI applications for monitoring live motorcycle telemetry data.',
+            'Integrated Bluetooth Low Energy (BLE) into the testing tools in Python to support a next-generation device prototype.',
           ],
         },
       ],
-      stack: 'Python, Bluetooth Low Energy',
     },
   ],
+  technicalSkills: [
+    { group: 'Languages and Frameworks', items: 'TypeScript, JavaScript, React, Python, SQL, FastAPI, Django, Airflow' },
+    { group: 'DevOps', items: 'Kubernetes, Docker, GitHub Actions, Jenkins, Ansible, Azure' },
+    { group: 'Others', items: 'Kafka, Redis, Postgres, Oracle, OAuth 2.0, Hugging Face, OpenAI, NVIDIA ACE' },
+  ],
   education: {
-    degree: 'BS in Computer Science',
+    degree: 'Bachelors of Science in Computer Science',
     details: 'California State University, Long Beach · May 2020',
   },
-  coreSkills: [
-    'Backend services, APIs, data pipelines and scheduled batch processing',
-    'React dashboards, internal tools and role-based access control',
-    'Kubernetes environments, CI/CD and infrastructure automation',
-  ],
-  technology: [
-    { group: 'Languages', items: 'Python, JavaScript, TypeScript, SQL' },
-    { group: 'Backend', items: 'FastAPI, Django, OAuth 2.0, Keycloak' },
-    { group: 'Data & Workflow', items: 'Postgres, Oracle, Redis, Airflow, Kafka' },
-    { group: 'Cloud & Infrastructure', items: 'Kubernetes, Docker, Ansible, Azure, AWS, GitHub Actions, Jenkins' },
-    { group: 'Other', items: 'React, Hugging Face, OpenAI, RAG systems, NVIDIA ACE' },
-  ],
 };
