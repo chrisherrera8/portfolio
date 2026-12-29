@@ -28,7 +28,7 @@ export const CV = {
             "Built an evaluation harness for the nursing program's AI avatar that measured answer accuracy, using an LLM judge to score each response against validated answers.",
             'Integrated OpenAI and ElevenLabs into the assistant’s existing conversation flow to generate responses, and generate audio to support AI avatars for different clients.',
             'Fine-tuned Hugging Face vision models to classify shopper demographics, reaching 86–88% accuracy from about 800 in-store camera images expanded with synthetic data.',
-            'Designed and implemented a computer vision pipeline that processed live in-store camera feeds with in house trained models into real-time product recommendations for a retail store.',
+            'Designed and implemented a computer vision pipeline that ran in-house trained models on live in-store camera feeds to generate real-time product recommendations for a retail store.',
           ],
         },
         {
